@@ -1,8 +1,14 @@
 import type { NextConfig } from "next";
 
+const isGitHubActions = process.env.GITHUB_ACTIONS === "true";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  output: "standalone",
+  output: "export",
+  trailingSlash: true,
+  basePath: isGitHubActions ? "/whitehorn" : "",
+  images: {
+    unoptimized: true,
+  },
 };
 
 export default nextConfig;
