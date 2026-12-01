@@ -26,32 +26,32 @@ export interface CategoryItem {
   hoverBorder: string;
 }
 
-export interface ReviewItem {
-  author: string;
-  role: string;
-  source: "Google Maps" | "Uber Eats";
-  quote: string;
+export interface FilterCategory {
+  label: string;
+  slug: string;
+  count?: number;
 }
 
 export const STORE_INFO = {
-  name: "MH2 Liquor Store",
+  name: "Whitehorn's Liquor Store",
   tagline: "Wine, Beer & Spirits",
-  legalName: "MH2 Wine & Spirits",
-  addressLine1: "3106 A 4 St NW",
-  addressDisplay: "3106 4th Street NW",
-  cityProvince: "Calgary, AB T2M 3A4",
+  legalName: "Whitehorn's Liquor Store",
+  addressLine1: "4525 52 Street NE, Unit 9",
+  addressDisplay: "4525 52 Street NE, Unit 9",
+  cityProvince: "Calgary, AB T1Y 7M3",
+  country: "Canada",
+  fullAddress: "4525 52 Street NE, Unit 9, Calgary, AB T1Y 7M3, Canada",
   cityFull: "Calgary, Alberta",
-  parkingNote: "Beside Pad Thai, parking right at store",
-  hours: "10:00 AM – 2:00 AM",
-  phoneDisplay: "(403) 769-0061",
-  phoneIntl: "+1 (403) 769-0061",
-  phoneHref: "tel:+14037690061",
-  uberEatsUrl:
-    "https://www.ubereats.com/ca/store/mh2-liquor-store/FurwEWDqXG2txmJ3L1Kcig",
-  mapsUrl: "https://maps.app.goo.gl/3STi9P9FtXK4aUL28?g_st=aw",
-};
+  neighborhood: "Whitehorn, Calgary NE",
+  hours: "10:00 AM–2:00 AM daily",
+  hoursShort: "10 AM–2 AM",
+  phoneDisplay: "(403) 568-1551",
+  phoneIntl: "+1 (403) 568-1551",
+  phoneHref: "tel:+14035681551",
+  mapsUrl: "https://maps.app.goo.gl/q1tyEWsur1xp2ffg7",
+} as const;
 
-export const FILTER_CATEGORIES = [
+export const FILTER_CATEGORIES: FilterCategory[] = [
   { label: "All Bottles", slug: "all", count: 48 },
   { label: "Wine", slug: "wine" },
   { label: "Champagne & Sparkling", slug: "champagne" },
@@ -80,7 +80,7 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Classic Swedish winter wheat vodka produced using continuous single-source distillation. Rich, full-bodied and complex, yet smooth and mellow with a distinct character of grain, followed by a hint of dried fruit.",
-    image: "/sites/mh2/absolut-vodka.jpg",
+    image: "/sites/whitehorn/absolut-vodka.jpg",
     cardBg: "#E3E5E4",
   },
   {
@@ -98,7 +98,7 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Artisanal grower Champagne blending Pinot Noir, Chardonnay, and Meunier. Crisp orchard pear, toasted brioche, chalky minerality, and a vibrant, persistent finish.",
-    image: "/sites/mh2/bereche-champagne.jpg",
+    image: "/sites/whitehorn/bereche-champagne.jpg",
     cardBg: "#F3ECDD",
   },
   {
@@ -116,7 +116,7 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Creamy, fine-beaded mousse with delicate aromas of white blossom, Mirabelle plum, honeyed brioche, and fresh citrus zest.",
-    image: "/sites/mh2/besserat-champagne.jpg",
+    image: "/sites/whitehorn/besserat-champagne.jpg",
     cardBg: "#F3ECDD",
   },
   {
@@ -134,7 +134,7 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Refined, balanced cuvée offering bright notes of ripe pear, floral honeysuckle, toasted almond, and lively acidity.",
-    image: "/sites/mh2/billecart-champagne.jpg",
+    image: "/sites/whitehorn/billecart-champagne.jpg",
     cardBg: "#F3ECDD",
   },
   {
@@ -152,7 +152,7 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Crisp, effervescent sparkling club soda with balanced mineral salts—ideal for highballs, spritzes, and late-night mixers.",
-    image: "/sites/mh2/canada-dry-club-soda.jpg",
+    image: "/sites/whitehorn/canada-dry-club-soda.jpg",
     cardBg: "#EBDADD",
   },
   {
@@ -170,7 +170,7 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Classic cola refreshment with zero sugar, chilled and ready for rum, bourbon, or whiskey highballs.",
-    image: "/sites/mh2/coca-cola-zero.jpg",
+    image: "/sites/whitehorn/coca-cola-zero.jpg",
     cardBg: "#EBDADD",
   },
   {
@@ -188,7 +188,7 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Light, crisp, golden Mexican pale lager brewed with barley malt, corn, and hops. Best served ice-cold with a fresh wedge of lime.",
-    image: "/sites/mh2/corona-extra.png",
+    image: "/sites/whitehorn/corona-extra.png",
     cardBg: "#F0E6D0",
   },
   {
@@ -206,7 +206,7 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Distilled from soft winter wheat from Picardy and blended with Gensac spring water. Silky texture with subtle almond sweetness and a clean, bright finish.",
-    image: "/sites/mh2/grey-goose-vodka.jpg",
+    image: "/sites/whitehorn/grey-goose-vodka.jpg",
     cardBg: "#E3E5E4",
   },
 ];
@@ -295,47 +295,36 @@ export const BROWSE_CATEGORIES: CategoryItem[] = [
   },
 ];
 
-export const CUSTOMER_REVIEWS: ReviewItem[] = [
-  {
-    author: "Zachary Wall",
-    role: "Local Guide",
-    source: "Google Maps",
-    quote:
-      "Great selection of cold beers, coolers, and high-end spirits. Friendly staff always ready to help and recommend excellent wines!",
-  },
-  {
-    author: "Joshua Ferguson",
-    role: "Verified Buyer",
-    source: "Google Maps",
-    quote:
-      "Open late till 2:00 AM every single day. Super convenient location on 4th St NW, clean store, and great prices. Highly recommended in Calgary NW!",
-  },
-  {
-    author: "Adrian Cornish",
-    role: "Local Customer",
-    source: "Google Maps",
-    quote:
-      "Fast 15-minute pickup, free parking right in front of the door, and wide variety of tequila and chilled beer. Best liquor store in the neighborhood.",
-  },
-  {
-    author: "JOd Devil",
-    role: "Verified Customer",
-    source: "Google Maps",
-    quote:
-      "Quick curbside pickup and very polite, helpful service every time I visit. Highly reliable for late-night liquor orders.",
-  },
-  {
-    author: "Navneet K",
-    role: "Verified Buyer",
-    source: "Google Maps",
-    quote:
-      "Top notch service, great location right beside Pad Thai. Always find my favorite chilled champagne and wine without hassle.",
-  },
-  {
-    author: "Sean O’Connor",
-    role: "Delivery Order",
-    source: "Uber Eats",
-    quote:
-      "Lightning fast Uber Eats delivery. Cold beers arrived ice-cold and bottles were packed securely with care.",
-  },
-];
+/** Look up a single product by its URL slug. */
+export function getProductBySlug(slug: string): ProductItem | undefined {
+  return FEATURED_PRODUCTS.find((product) => product.slug === slug);
+}
+
+/** Filter products by category slug, or return all when slug is "all" or empty. */
+export function getProductsByCategory(categorySlug: string): ProductItem[] {
+  if (!categorySlug || categorySlug === "all") {
+    return FEATURED_PRODUCTS;
+  }
+  return FEATURED_PRODUCTS.filter(
+    (product) => product.categorySlug === categorySlug
+  );
+}
+
+/** Return related products from the same category, excluding the given slug. */
+export function getRelatedProducts(
+  slug: string,
+  limit = 4
+): ProductItem[] {
+  const current = getProductBySlug(slug);
+  if (!current) return FEATURED_PRODUCTS.slice(0, limit);
+
+  const sameCategory = FEATURED_PRODUCTS.filter(
+    (p) => p.slug !== slug && p.categorySlug === current.categorySlug
+  );
+  if (sameCategory.length >= limit) return sameCategory.slice(0, limit);
+
+  const others = FEATURED_PRODUCTS.filter(
+    (p) => p.slug !== slug && p.categorySlug !== current.categorySlug
+  );
+  return [...sameCategory, ...others].slice(0, limit);
+}

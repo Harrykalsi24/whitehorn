@@ -7,32 +7,31 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-mulish), "Mulish", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-heading: var(--font-display);
 
-  /* MH2 Liquor Store Palette */
-  --color-cellar-cream: #F8F5EF;
-  --color-cellar-charcoal: #211C1C;
-  --color-cellar-dark: #1F1B1A;
-  --color-cellar-muted: #6B635C;
-  --color-cellar-border: #E4DDD0;
+  /* Whitehorn's Liquor Store — Modern Editorial Bottle-Shop Palette */
+  --color-alabaster: var(--wh-alabaster);
+  --color-stone: var(--wh-stone);
+  --color-obsidian: var(--wh-obsidian);
+  --color-charcoal: var(--wh-charcoal);
+  --color-umber: var(--wh-umber);
+  --color-hairline: var(--wh-hairline);
 
-  --color-gold-300: #E8D9A8;
-  --color-gold-400: #D8C08B;
-  --color-gold-500: #C9AE72;
-  --color-gold-600: #B89A5E;
-  --color-gold-700: #947840;
+  --color-copper-300: var(--wh-copper-300);
+  --color-copper-400: var(--wh-copper-400);
+  --color-copper-500: var(--wh-copper-500);
+  --color-copper-600: var(--wh-copper-600);
+  --color-copper-700: var(--wh-copper-700);
 
-  --color-wine-50: #FBF5F6;
-  --color-wine-100: #F5E8EB;
-  --color-wine-200: #EBDADD;
-  --color-wine-500: #9D3B52;
-  --color-wine-600: #852E43;
-  --color-wine-700: #6D2434;
-  --color-wine-800: #561B28;
-  --color-wine-900: #3F1E2A;
+  --color-pine-50: var(--wh-pine-50);
+  --color-pine-100: var(--wh-pine-100);
+  --color-pine-600: var(--wh-pine-600);
+  --color-pine-700: var(--wh-pine-700);
+  --color-pine-800: var(--wh-pine-800);
+  --color-pine-900: var(--wh-pine-900);
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -73,27 +72,64 @@
 }
 
 :root {
-  --bg-color: #F8F5EF;
-  --text-color: #1F1B1A;
-  --background: #F8F5EF;
-  --foreground: #1F1B1A;
-  --card: #FFFFFF;
-  --card-foreground: #1F1B1A;
-  --popover: #FFFFFF;
-  --popover-foreground: #1F1B1A;
-  --primary: #6D2434;
-  --primary-foreground: #FFFFFF;
-  --secondary: #FBF5F6;
-  --secondary-foreground: #211C1C;
-  --muted: #EFE9DD;
-  --muted-foreground: #6B635C;
-  --accent: #C9AE72;
-  --accent-foreground: #211C1C;
+  /* Core Brand Tokens (oklch) */
+  --wh-alabaster: oklch(0.978 0.008 85);
+  --wh-stone: oklch(0.945 0.011 82);
+  --wh-obsidian: oklch(0.165 0.012 58);
+  --wh-charcoal: oklch(0.225 0.014 60);
+  --wh-umber: oklch(0.465 0.016 65);
+  --wh-hairline: oklch(0.885 0.013 80);
+
+  /* Burnished Copper / Amber */
+  --wh-copper-300: oklch(0.79 0.115 58);
+  --wh-copper-400: oklch(0.71 0.135 53);
+  --wh-copper-500: oklch(0.62 0.145 48);
+  --wh-copper-600: oklch(0.53 0.135 45);
+  --wh-copper-700: oklch(0.44 0.115 42);
+
+  /* Deep Boreal Pine */
+  --wh-pine-50: oklch(0.96 0.014 158);
+  --wh-pine-100: oklch(0.91 0.024 158);
+  --wh-pine-600: oklch(0.40 0.072 160);
+  --wh-pine-700: oklch(0.32 0.064 160);
+  --wh-pine-800: oklch(0.25 0.052 160);
+  --wh-pine-900: oklch(0.19 0.038 160);
+
+  /* Semantic UI Tokens */
+  --background: var(--wh-alabaster);
+  --foreground: var(--wh-obsidian);
+  --card: oklch(0.996 0.003 85);
+  --card-foreground: var(--wh-obsidian);
+  --popover: oklch(0.996 0.003 85);
+  --popover-foreground: var(--wh-obsidian);
+  --primary: var(--wh-pine-700);
+  --primary-foreground: oklch(0.985 0.005 85);
+  --secondary: var(--wh-pine-50);
+  --secondary-foreground: var(--wh-pine-900);
+  --muted: var(--wh-stone);
+  --muted-foreground: var(--wh-umber);
+  --accent: var(--wh-copper-500);
+  --accent-foreground: oklch(0.99 0.004 85);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #E4DDD0;
-  --input: #E4DDD0;
-  --ring: #B89A5E;
-  --radius: 0.625rem;
+  --border: var(--wh-hairline);
+  --input: var(--wh-hairline);
+  --ring: var(--wh-copper-500);
+  --radius: 0.75rem;
+
+  /* Chart & Sidebar Tokens */
+  --chart-1: var(--wh-pine-700);
+  --chart-2: var(--wh-copper-500);
+  --chart-3: var(--wh-charcoal);
+  --chart-4: var(--wh-copper-300);
+  --chart-5: var(--wh-pine-600);
+  --sidebar: var(--wh-alabaster);
+  --sidebar-foreground: var(--wh-obsidian);
+  --sidebar-primary: var(--wh-pine-700);
+  --sidebar-primary-foreground: oklch(0.985 0.005 85);
+  --sidebar-accent: var(--wh-stone);
+  --sidebar-accent-foreground: var(--wh-obsidian);
+  --sidebar-border: var(--wh-hairline);
+  --sidebar-ring: var(--wh-copper-500);
 }
 
 @layer base {
@@ -101,8 +137,8 @@
     @apply border-border outline-ring/50;
   }
   body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -116,6 +152,12 @@
 .disp {
   font-family: var(--font-display);
   font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.font-price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .scrollbar-none {
