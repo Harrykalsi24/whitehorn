@@ -20,6 +20,7 @@ import {
   STORE_INFO,
   getProductBySlug,
   getRelatedProducts,
+  withBasePath,
 } from "@/components/sites/whitehorn/data";
 
 export function generateStaticParams() {
@@ -86,7 +87,7 @@ export default async function ProductDetailPage({
             {/* Image Stage */}
             <div className="lg:col-span-5 rounded-md border border-hairline bg-white p-8 sm:p-10 flex items-center justify-center aspect-square relative">
               <Image
-                src={product.image}
+                src={withBasePath(product.image)}
                 alt={`${product.name} ${product.volume}`}
                 fill
                 priority

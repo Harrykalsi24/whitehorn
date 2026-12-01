@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { ProductItem } from "./data";
+import { ProductItem, withBasePath } from "./data";
 import { cn } from "@/lib/utils";
 
 export interface ProductCardProps {
@@ -26,7 +26,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
         {/* Crisp Bottle Stage */}
         <div className="relative aspect-[4/3] w-full bg-white border-b border-hairline/70 flex items-center justify-center p-5 overflow-hidden">
           <Image
-            src={product.image}
+            src={withBasePath(product.image)}
             alt={`${product.name} ${product.volume}`}
             fill
             priority={priority}
