@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import {
   ArrowLeft,
   CheckCircle2,
   Clock,
+  ExternalLink,
   MapPin,
   Phone,
   ShieldCheck,
@@ -21,7 +23,9 @@ import {
 } from "@/components/sites/whitehorn/data";
 
 export function generateStaticParams() {
-  return FEATURED_PRODUCTS.map((p) => ({ slug: p.slug }));
+  return FEATURED_PRODUCTS.map((product) => ({
+    slug: product.slug,
+  }));
 }
 
 export async function generateMetadata({
@@ -32,15 +36,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) {
-    return {
-      title: `Bottle Not Found | ${STORE_INFO.name}`,
-    };
+    return { title: "Product Not Found" };
   }
   return {
-    title: `${product.name} (${product.volume}) | ${STORE_INFO.name}`,
-    description:
-      product.tastingNotes ??
-      `${product.name} — ${product.volume}, ${product.abv} ABV from ${product.origin}. Available at ${STORE_INFO.name} in Calgary NE. Call ${STORE_INFO.phoneDisplay} to hold in-store.`,
+    title: `${product.name} (${product.volume})`,
+    description: `${product.name} — ${product.volume}, $${product.price.toFixed(2)} CAD at ${STORE_INFO.name}, ${STORE_INFO.fullAddress}.`,
   };
 }
 
@@ -51,213 +51,172 @@ export default async function ProductDetailPage({
 }) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
-  if (!product) notFound();
 
-  const relatedProducts = getRelatedProducts(product.slug, 4);
-  const inStock = product.inStock !== false;
+  if (!product) {
+    notFound();
+  }
+
+  const related = getRelatedProducts(product.slug, 4);
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-stone-ground text-ink">
       <Header />
-      <main className="flex-1 py-8 sm:py-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Top Navigation & Breadcrumb */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
+      <main className="flex-1">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-ink-muted">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-pine-700 hover:text-pine-800 transition-colors"
+              className="inline-flex items-center gap-1.5 font-medium text-juniper-900 hover:text-amber-700 transition-colors"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Catalog</span>
+              <ArrowLeft className="h-4 w-4" />
+              <span>Back to Catalogue</span>
             </Link>
-
-            <nav
-              aria-label="Breadcrumb"
-              className="text-xs text-umber flex items-center gap-1.5"
+            <span aria-hidden="true">/</span>
+            <Link
+              href={`/shop?category=${product.categorySlug}`}
+              className="capitalize hover:text-ink transition-colors"
             >
-              <Link href="/" className="hover:text-obsidian transition-colors">
-                Home
-              </Link>
-              <span>/</span>
-              <Link
-                href="/shop"
-                className="hover:text-obsidian transition-colors"
-              >
-                Shop
-              </Link>
-              <span>/</span>
-              <Link
-                href={`/shop?category=${product.categorySlug}`}
-                className="capitalize hover:text-obsidian transition-colors"
-              >
-                {product.category}
-              </Link>
-              <span>/</span>
-              <span className="font-medium text-obsidian truncate max-w-[180px] sm:max-w-xs">
-                {product.name}
-              </span>
-            </nav>
-          </div>
+              {product.category}
+            </Link>
+          </nav>
 
-          {/* Product Detail Card */}
-          <div className="bg-card border border-hairline rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 shadow-xs">
-            {/* Bottle Stage */}
-            <div
-              className="relative flex items-center justify-center p-8 sm:p-12 min-h-[340px] sm:min-h-[420px]"
-              style={{ backgroundColor: product.cardBg }}
-            >
-              <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-alabaster/90 backdrop-blur-xs border border-hairline text-[11px] font-semibold uppercase tracking-wider text-obsidian">
-                {product.category}
-              </span>
+          {/* Product Detail Split */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Image Stage */}
+            <div className="lg:col-span-5 rounded-md border border-hairline bg-white p-8 sm:p-10 flex items-center justify-center aspect-square relative">
               <Image
                 src={product.image}
-                alt={product.name}
-                width={280}
-                height={360}
+                alt={`${product.name} ${product.volume}`}
+                fill
                 priority
-                className="max-h-72 sm:max-h-88 w-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.16)]"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-contain p-8 sm:p-12"
               />
             </div>
 
-            {/* Product Info */}
-            <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-widest text-copper-700">
-                  <span>{product.category}</span>
-                  <span aria-hidden="true">•</span>
-                  <span className="font-price">{product.volume}</span>
+            {/* Product Specs & Actions */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                  <span className="rounded bg-juniper-100 text-juniper-900 px-2.5 py-1 capitalize">
+                    {product.category.replace("-", " ")}
+                  </span>
+                  <span className="rounded bg-white border border-hairline text-ink px-2.5 py-1">
+                    {product.volume}
+                  </span>
+                  {product.inStock && (
+                    <span className="inline-flex items-center gap-1 rounded bg-white border border-hairline text-juniper-900 px-2.5 py-1">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-amber-700" />
+                      <span>Available In Store</span>
+                    </span>
+                  )}
                 </div>
 
-                <h1 className="disp text-2xl sm:text-3xl lg:text-4xl font-semibold text-obsidian leading-tight">
+                <h1 className="disp text-3xl sm:text-4xl font-extrabold text-ink">
                   {product.name}
                 </h1>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  {inStock && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pine-50 border border-pine-600/25 text-xs font-semibold text-pine-800">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-pine-700" />
-                      <span>Available In-Store (Calgary NE)</span>
-                    </span>
-                  )}
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone border border-hairline text-xs font-medium text-charcoal">
-                    <Clock className="w-3.5 h-3.5 text-copper-600" />
-                    <span>Open {STORE_INFO.hours}</span>
-                  </span>
-                </div>
-
-                <div className="pt-1 flex items-baseline gap-2.5">
-                  <span className="font-price text-3xl sm:text-4xl font-bold text-pine-800">
+                <div className="flex items-baseline gap-2 pt-1">
+                  <span className="font-price text-3xl font-semibold text-ink">
                     ${product.price.toFixed(2)}
                   </span>
-                  <span className="text-xs text-umber">
-                    CAD (Alberta tax &amp; bottle deposit apply in-store)
-                  </span>
+                  <span className="text-sm font-medium text-ink-muted">CAD</span>
                 </div>
-
-                {product.tastingNotes && (
-                  <div className="p-4 bg-alabaster border border-hairline rounded-xl space-y-1">
-                    <div className="text-[10px] font-bold uppercase tracking-widest text-copper-700">
-                      Tasting Notes &amp; Profile
-                    </div>
-                    <p className="text-xs sm:text-sm text-charcoal leading-relaxed">
-                      {product.tastingNotes}
-                    </p>
-                  </div>
-                )}
-
-                {/* Specs Grid */}
-                <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-hairline pt-4 text-xs">
-                  <div>
-                    <dt className="text-umber uppercase tracking-wider text-[10px] font-semibold">
-                      Format / Size
-                    </dt>
-                    <dd className="font-price font-semibold text-obsidian mt-0.5">
-                      {product.volume}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-umber uppercase tracking-wider text-[10px] font-semibold">
-                      ABV
-                    </dt>
-                    <dd className="font-price font-semibold text-obsidian mt-0.5">
-                      {product.abv}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-umber uppercase tracking-wider text-[10px] font-semibold">
-                      Origin
-                    </dt>
-                    <dd className="font-semibold text-obsidian mt-0.5">
-                      {product.origin}
-                    </dd>
-                  </div>
-                  {product.region && (
-                    <div>
-                      <dt className="text-umber uppercase tracking-wider text-[10px] font-semibold">
-                        Region
-                      </dt>
-                      <dd className="font-semibold text-obsidian mt-0.5">
-                        {product.region}
-                      </dd>
-                    </div>
-                  )}
-                </dl>
               </div>
 
-              {/* In-Store Hold & Directions CTAs */}
-              <div className="space-y-3 pt-4 border-t border-hairline">
-                <div className="flex flex-col sm:flex-row gap-3">
+              {product.tastingNotes && (
+                <div className="rounded-md border border-hairline bg-white p-5 space-y-1.5">
+                  <h2 className="disp text-base font-bold text-ink">Tasting &amp; Profile</h2>
+                  <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+                    {product.tastingNotes}
+                  </p>
+                </div>
+              )}
+
+              {/* Specs Grid */}
+              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="rounded-md border border-hairline bg-white p-3.5">
+                  <dt className="text-xs font-medium text-ink-muted">Volume</dt>
+                  <dd className="mt-1 text-sm font-semibold text-ink">{product.volume}</dd>
+                </div>
+                <div className="rounded-md border border-hairline bg-white p-3.5">
+                  <dt className="text-xs font-medium text-ink-muted">ABV</dt>
+                  <dd className="mt-1 font-price text-sm font-semibold text-ink">
+                    {product.abv ?? "0.0%"}
+                  </dd>
+                </div>
+                <div className="rounded-md border border-hairline bg-white p-3.5">
+                  <dt className="text-xs font-medium text-ink-muted">Origin</dt>
+                  <dd className="mt-1 text-sm font-semibold text-ink">{product.origin}</dd>
+                </div>
+                <div className="rounded-md border border-hairline bg-white p-3.5">
+                  <dt className="text-xs font-medium text-ink-muted">Region</dt>
+                  <dd className="mt-1 text-sm font-semibold text-ink">
+                    {product.region ?? product.origin}
+                  </dd>
+                </div>
+              </dl>
+
+              {/* In-Store Hold & Directions */}
+              <div className="rounded-md border border-juniper-800 bg-juniper-950 text-white p-5 sm:p-6 space-y-4">
+                <div>
+                  <h2 className="disp text-lg font-bold text-white">
+                    Pick Up at Whitehorn&apos;s Liquor Store
+                  </h2>
+                  <p className="mt-1 text-sm text-juniper-200">
+                    {STORE_INFO.fullAddress} · Open {STORE_INFO.hours}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
                   <a
                     href={STORE_INFO.phoneHref}
-                    className="flex-1 min-h-[46px] px-5 py-2.5 bg-pine-700 hover:bg-pine-800 text-alabaster font-semibold text-xs uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-2 shadow-xs"
+                    className="inline-flex items-center gap-2 rounded-md bg-amber-700 hover:bg-amber-600 text-white px-5 py-3 text-sm font-semibold transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-copper-300" />
-                    <span>Call for In-Store Hold: {STORE_INFO.phoneDisplay}</span>
+                    <Phone className="h-4 w-4" />
+                    <span>Call {STORE_INFO.phoneDisplay} to Hold</span>
                   </a>
                   <a
                     href={STORE_INFO.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[46px] px-5 py-2.5 border border-hairline hover:border-copper-500 bg-alabaster text-obsidian font-semibold text-xs uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-2"
+                    className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-juniper-900 hover:bg-juniper-800 text-white px-5 py-3 text-sm font-semibold transition-colors"
                   >
-                    <MapPin className="w-4 h-4 text-copper-600" />
-                    <span>Get Directions</span>
+                    <MapPin className="h-4 w-4 text-amber-400" />
+                    <span>Google Maps Directions</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>
-                <p className="text-[11px] text-umber flex items-start gap-1.5 leading-relaxed">
-                  <ShieldCheck className="w-3.5 h-3.5 text-pine-700 shrink-0 mt-0.5" />
-                  <span>
-                    In-store purchase &amp; bottle holds at{" "}
-                    {STORE_INFO.fullAddress}. Valid 18+ Alberta government photo
-                    ID required at pickup.
+
+                <div className="pt-3 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-juniper-200">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5 text-amber-400" />
+                    <span>{STORE_INFO.hours}</span>
                   </span>
-                </p>
+                  <span className="inline-flex items-center gap-1.5">
+                    <ShieldCheck className="h-3.5 w-3.5 text-amber-400" />
+                    <span>AGLC 18+ photo ID required in store</span>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Related Products */}
-          {relatedProducts.length > 0 && (
-            <section className="space-y-5">
-              <div className="flex items-end justify-between gap-2">
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-widest text-copper-700">
-                    More From Our Shelves
-                  </span>
-                  <h2 className="disp text-2xl sm:text-3xl font-semibold text-obsidian">
-                    You May Also Like
-                  </h2>
-                </div>
+          {related.length > 0 && (
+            <section className="mt-16 pt-12 border-t border-hairline">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="disp text-2xl font-bold text-ink">More Bottles in Store</h2>
                 <Link
                   href="/shop"
-                  className="text-xs font-semibold text-pine-700 hover:text-pine-800 hover:underline"
+                  className="text-sm font-semibold text-juniper-900 hover:text-amber-700 transition-colors"
                 >
-                  View Full Catalog
+                  View all →
                 </Link>
               </div>
-
-              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                {relatedProducts.map((item) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {related.map((item) => (
                   <ProductCard key={item.slug} product={item} />
                 ))}
               </div>
@@ -266,6 +225,6 @@ export default async function ProductDetailPage({
         </div>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

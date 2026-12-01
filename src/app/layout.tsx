@@ -1,90 +1,68 @@
-import type { Metadata } from "next";
-import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import { STORE_INFO } from "@/components/sites/whitehorn/data";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-bricolage",
+  display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+  display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  variable: "--font-plex-mono",
+  display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#112C26",
+};
 
 export const metadata: Metadata = {
   title: {
-    default: "Whitehorn's Liquor Store | Wine, Spirits & Craft Beer | Calgary NE",
-    template: "%s | Whitehorn's Liquor Store",
+    default: `${STORE_INFO.name} | Calgary NE Spirits, Wine & Beer`,
+    template: `%s | ${STORE_INFO.name}`,
   },
   description:
-    "Whitehorn's Liquor Store in Calgary NE (4525 52 Street NE, Unit 9). Curated wines, rare whiskies, imported spirits, and cold craft beer. Open daily 10:00 AM – 2:00 AM.",
+    "Whitehorn's Liquor Store at 4525 52 Street NE, Unit 9, Calgary. Curated champagne, spirits, wine, cold beer, and mixers—open 10:00 AM to 2:00 AM daily.",
   keywords: [
     "Whitehorn's Liquor Store",
-    "liquor store Calgary NE",
-    "Whitehorn Calgary bottle shop",
-    "wine spirits craft beer Calgary",
+    "Calgary NE liquor store",
     "52 Street NE liquor store",
+    "Whitehorn Calgary liquor",
     "late night liquor store Calgary",
+    "champagne wine spirits beer Calgary",
   ],
   openGraph: {
+    title: `${STORE_INFO.name} — 52 Street NE, Calgary`,
+    description:
+      "Curated spirits, champagne, wine, beer, and mixers in Northeast Calgary. Open 10:00 AM–2:00 AM daily.",
     type: "website",
     locale: "en_CA",
-    siteName: "Whitehorn's Liquor Store",
-    title: "Whitehorn's Liquor Store | Calgary NE Bottle Shop",
-    description:
-      "Curated wines, single malts, tequila, and cold craft beer at 4525 52 Street NE, Unit 9, Calgary. Open daily 10:00 AM – 2:00 AM.",
+    siteName: STORE_INFO.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Whitehorn's Liquor Store | Wine, Spirits & Craft Beer | Calgary NE",
+    title: `${STORE_INFO.name} | Calgary NE`,
     description:
-      "Your neighbourhood bottle shop at 4525 52 Street NE, Unit 9, Calgary. Open daily 10:00 AM – 2:00 AM.",
+      "Neighbourhood bottle shop at 4525 52 Street NE, Unit 9, Calgary. Open 10:00 AM–2:00 AM daily.",
   },
-};
-
-const LIQUOR_STORE_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "LiquorStore",
-  name: "Whitehorn's Liquor Store",
-  description:
-    "Neighbourhood bottle shop in Whitehorn, Calgary NE offering curated wines, imported spirits, whiskies, and cold craft beer.",
-  telephone: "+1-403-568-1551",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "4525 52 Street NE, Unit 9",
-    addressLocality: "Calgary",
-    addressRegion: "AB",
-    postalCode: "T1Y 7M3",
-    addressCountry: "CA",
+  robots: {
+    index: true,
+    follow: true,
   },
-  hasMap: "https://maps.app.goo.gl/q1tyEWsur1xp2ffg7",
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "10:00",
-      closes: "02:00",
-    },
-  ],
-  priceRange: "$$",
 };
 
 export default function RootLayout({
@@ -92,17 +70,48 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LiquorStore",
+    name: STORE_INFO.name,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "4525 52 Street NE, Unit 9",
+      addressLocality: "Calgary",
+      addressRegion: "AB",
+      postalCode: "T1Y 7M3",
+      addressCountry: "CA",
+    },
+    telephone: "+1-403-568-1551",
+    hasMap: STORE_INFO.mapsUrl,
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "10:00",
+        closes: "02:00",
+      },
+    ],
+    priceRange: "$$",
+  };
+
   return (
     <html
-      lang="en"
-      className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      lang="en-CA"
+      className={`${bricolage.variable} ${dmSans.variable} ${plexMono.variable}`}
     >
-      <body className="min-h-full flex flex-col bg-alabaster text-obsidian">
+      <body className="min-h-screen antialiased bg-stone-ground text-ink">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(LIQUOR_STORE_JSON_LD),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
       </body>

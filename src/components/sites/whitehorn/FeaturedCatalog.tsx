@@ -1,76 +1,82 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Search, X } from "lucide-react";
-import {
-  FEATURED_PRODUCTS,
-  FILTER_CATEGORIES,
-} from "@/components/sites/whitehorn/data";
-import { ProductCard } from "@/components/sites/whitehorn/ProductCard";
+import { Search, X } from "lucide-react";
+import { FEATURED_PRODUCTS, FILTER_CATEGORIES } from "./data";
+import { ProductCard } from "./ProductCard";
+import { cn } from "@/lib/utils";
 
 export function FeaturedCatalog() {
-  const [selectedCategory, setSelectedCategory] = useState("all");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [query, setQuery] = useState<string>("");
 
-  const activeCategories = useMemo(() => {
-    const presentSlugs = new Set(FEATURED_PRODUCTS.map((p) => p.categorySlug));
-    return FILTER_CATEGORIES.filter(
-      (cat) => cat.slug === "all" || presentSlugs.has(cat.slug)
-    );
-  }, []);
-
-  const filteredProducts = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return FEATURED_PRODUCTS.filter((product) => {
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return FEATURED_PRODUCTS.filter((item) => {
       const matchesCat =
-        selectedCategory === "all" || product.categorySlug === selectedCategory;
-      const matchesSearch =
+        selectedCategory === "all" || item.categorySlug === selectedCategory;
+      const matchesQuery =
         !q ||
-        product.name.toLowerCase().includes(q) ||
-        product.category.toLowerCase().includes(q) ||
-        product.origin.toLowerCase().includes(q) ||
-        (product.region && product.region.toLowerCase().includes(q));
-      return matchesCat && matchesSearch;
+        item.name.toLowerCase().includes(q) ||
+        item.origin.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.volume.toLowerCase().includes(q);
+      return matchesCat && matchesQuery;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, query]);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-copper-600">
-            Curated Selection
+    <section className="border-b border-hairline bg-stone-ground py-14 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <h2 className="disp text-2xl sm:text-3xl font-bold text-ink">
+              Featured In-Store Bottles
+            </h2>
+            <p className="mt-1.5 text-sm sm:text-base text-ink-muted">
+              Filter by category or search by bottle, origin, or size.
+            </p>
           </div>
-          <h2 className="disp mt-1 text-2xl font-semibold text-obsidian sm:text-3xl lg:text-4xl">
-            Featured on the Shelf
-          </h2>
+
+          <div className="relative w-full lg:w-80">
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search bottles or origins..."
+              aria-label="Search featured bottles"
+              className="w-full rounded-md border border-hairline bg-white pl-9 pr-9 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-juniper-900 focus:outline-none"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
         </div>
 
-        <Link
-          href="/shop"
-          className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-pine-800 transition hover:text-copper-600"
-        >
-          <span>Shop All Bottles</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
-
-      {/* Filter & Search Bar */}
-      <div className="mb-7 flex flex-col gap-4 border-b border-hairline pb-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
-          {activeCategories.map((cat) => {
-            const isActive = selectedCategory === cat.slug;
+        {/* Category Filter Tabs */}
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+          {FILTER_CATEGORIES.map((cat) => {
+            const active = selectedCategory === cat.slug;
             return (
               <button
                 key={cat.slug}
                 type="button"
                 onClick={() => setSelectedCategory(cat.slug)}
-                className={`min-h-[36px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition active:scale-[0.98] ${
-                  isActive
-                    ? "bg-pine-800 text-white shadow-xs"
-                    : "border border-hairline bg-white text-obsidian hover:border-copper-500/60 hover:text-pine-800"
-                }`}
+                className={cn(
+                  "shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors border",
+                  active
+                    ? "bg-juniper-900 text-white border-juniper-900"
+                    : "bg-white text-ink-muted border-hairline hover:text-ink hover:border-juniper-800"
+                )}
               >
                 {cat.label}
               </button>
@@ -78,57 +84,47 @@ export function FeaturedCatalog() {
           })}
         </div>
 
-        <div className="relative w-full shrink-0 lg:w-64">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-umber" />
-          <input
-            type="text"
-            placeholder="Search featured bottles..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            aria-label="Search featured bottles"
-            className="min-h-[38px] w-full rounded-full border border-hairline bg-white py-1.5 pl-9 pr-8 text-xs text-obsidian placeholder:text-umber/70 focus:border-copper-500 focus:outline-none"
-          />
-          {searchQuery && (
+        {/* Product Grid */}
+        {filtered.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {filtered.map((product, idx) => (
+              <ProductCard
+                key={product.slug}
+                product={product}
+                priority={idx < 4}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-md border border-hairline bg-white p-10 text-center space-y-3">
+            <p className="text-base font-semibold text-ink">
+              No matching bottles found in this filter.
+            </p>
+            <p className="text-sm text-ink-muted">
+              Try clearing your search or view the full catalogue.
+            </p>
             <button
               type="button"
-              onClick={() => setSearchQuery("")}
-              aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer text-umber hover:text-obsidian"
+              onClick={() => {
+                setSelectedCategory("all");
+                setQuery("");
+              }}
+              className="inline-flex items-center rounded-md bg-juniper-900 text-white px-4 py-2 text-sm font-semibold hover:bg-juniper-800 transition-colors"
             >
-              <X className="h-3.5 w-3.5" />
+              Reset Filters
             </button>
-          )}
+          </div>
+        )}
+
+        <div className="mt-10 flex justify-center">
+          <Link
+            href="/shop"
+            className="inline-flex items-center gap-2 rounded-md border border-juniper-900 bg-white hover:bg-juniper-900 hover:text-white text-juniper-900 px-6 py-3 text-sm font-semibold transition-colors"
+          >
+            Explore All Filters &amp; Sorting in Catalogue
+          </Link>
         </div>
       </div>
-
-      {/* Grid */}
-      {filteredProducts.length === 0 ? (
-        <div className="rounded-sm border border-hairline bg-white p-10 text-center">
-          <p className="text-sm text-umber">
-            No featured bottles match your current filter.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedCategory("all");
-              setSearchQuery("");
-            }}
-            className="mt-3 cursor-pointer text-xs font-bold uppercase tracking-wider text-pine-800 underline underline-offset-4 hover:text-copper-600"
-          >
-            Reset Filters
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredProducts.map((product, index) => (
-            <ProductCard
-              key={product.slug}
-              product={product}
-              priority={index < 4}
-            />
-          ))}
-        </div>
-      )}
     </section>
   );
 }
