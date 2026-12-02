@@ -99,7 +99,7 @@ export default function AboutPage() {
               </div>
               <Link
                 href="/shop"
-                className="text-sm font-semibold text-juniper-900 hover:text-amber-700 transition-colors"
+                className="shrink-0 whitespace-nowrap text-sm font-semibold text-juniper-900 hover:text-amber-700 transition-colors"
               >
                 Open full catalogue →
               </Link>

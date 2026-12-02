@@ -81,7 +81,8 @@ export function Header() {
           <div className="flex items-center gap-4 min-w-0">
             <span className="inline-flex items-center gap-1.5 text-juniper-100 truncate">
               <MapPin className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-              <span className="truncate">4525 52 St NE, Unit 9, Calgary</span>
+              <span className="truncate sm:hidden">4525 52 St NE, Calgary</span>
+              <span className="truncate hidden sm:inline">4525 52 St NE, Unit 9, Calgary</span>
             </span>
             <span className="hidden md:inline-flex items-center gap-1.5 text-juniper-200">
               <Clock className="h-3.5 w-3.5 text-amber-400 shrink-0" />
@@ -129,7 +130,7 @@ export function Header() {
 
         <nav
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-1"
+          className="hidden md:flex items-center gap-1"
         >
           {NAV_LINKS.map((link) => {
             const active =
@@ -173,7 +174,7 @@ export function Header() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="lg:hidden inline-flex items-center justify-center rounded-md border border-hairline bg-stone-surface p-2 text-ink hover:bg-white transition-colors"
+          className="md:hidden inline-flex items-center justify-center rounded-md border border-hairline bg-stone-surface p-2 text-ink hover:bg-white transition-colors"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -183,7 +184,7 @@ export function Header() {
       {mobileOpen && (
         <div
           ref={drawerRef}
-          className="lg:hidden border-t border-hairline bg-stone-surface px-4 py-4 space-y-3"
+          className="md:hidden border-t border-hairline bg-stone-surface px-4 py-4 space-y-3"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {

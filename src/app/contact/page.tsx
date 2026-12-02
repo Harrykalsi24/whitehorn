@@ -105,7 +105,7 @@ export default function ContactPage() {
                     className="py-3 flex items-center justify-between gap-4 text-sm"
                   >
                     <dt className="font-semibold text-ink">{row.day}</dt>
-                    <dd className="font-price text-ink-muted">{row.hours}</dd>
+                    <dd className="shrink-0 whitespace-nowrap font-price text-ink-muted">{row.hours}</dd>
                   </div>
                 ))}
               </dl>

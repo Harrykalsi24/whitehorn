@@ -17,7 +17,7 @@ export function CategoryShowcase() {
           </div>
           <Link
             href="/shop"
-            className="text-sm font-semibold text-juniper-900 hover:text-amber-700 transition-colors shrink-0"
+            className="shrink-0 whitespace-nowrap text-sm font-semibold text-juniper-900 hover:text-amber-700 transition-colors"
           >
             Open full catalogue →
           </Link>

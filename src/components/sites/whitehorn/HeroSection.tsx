@@ -92,7 +92,7 @@ export function HeroSection() {
                 </h2>
                 <Link
                   href="/shop"
-                  className="text-xs font-semibold text-amber-400 hover:text-white transition-colors"
+                  className="shrink-0 whitespace-nowrap text-xs font-semibold text-amber-400 hover:text-white transition-colors"
                 >
                   View all {FEATURED_PRODUCTS.length} bottles →
                 </Link>
@@ -106,20 +106,20 @@ export function HeroSection() {
                     prefetch={false}
                     className="group flex items-center gap-4 rounded-md border border-white/10 bg-juniper-900/70 hover:bg-juniper-800 p-3 transition-colors"
                   >
-                    <div className="relative h-16 w-16 shrink-0 rounded bg-white p-1.5">
+                    <div className="relative h-12 w-12 sm:h-16 sm:w-16 shrink-0 rounded bg-white p-1.5">
                       <Image
                         src={withBasePath(thumbFor(item.image))}
                         alt={item.name}
                         fill
-                        sizes="64px"
+                        sizes="(max-width: 639px) 48px, 64px"
                         className="object-contain p-1 transition-transform duration-200 group-hover:scale-105"
                       />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-xs text-juniper-200 capitalize">
-                        {item.categorySlug.replace("-", " ")} · {item.volume}
+                        {item.categorySlug.replace("-", " ")}
                       </p>
-                      <h3 className="disp text-sm font-bold text-white truncate group-hover:text-amber-400 transition-colors">
+                      <h3 className="text-sm font-bold leading-snug text-white line-clamp-4 group-hover:text-amber-400 transition-colors">
                         {item.name}
                       </h3>
                       <p className="text-xs text-juniper-200 truncate">{item.origin}</p>

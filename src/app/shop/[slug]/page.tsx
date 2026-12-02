@@ -210,7 +210,7 @@ export default async function ProductDetailPage({
                 <h2 className="disp text-2xl font-bold text-ink">More Bottles in Store</h2>
                 <Link
                   href="/shop"
-                  className="text-sm font-semibold text-juniper-900 hover:text-amber-700 transition-colors"
+                  className="shrink-0 whitespace-nowrap text-sm font-semibold text-juniper-900 hover:text-amber-700 transition-colors"
                 >
                   View all →
                 </Link>
