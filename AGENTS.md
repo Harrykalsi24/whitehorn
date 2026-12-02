@@ -15,7 +15,7 @@ The official storefront for **Whitehorn's Liquor Store** (4525 52 Street NE, Uni
 
 ## Tech Stack
 - **Framework:** Next.js 16 (App Router, React 19, TypeScript strict)
-- **UI:** shadcn/ui (Base UI primitives, Tailwind CSS v4, `cn()` utility)
+- **UI:** Tailwind CSS v4, `cn()` utility (clsx + tailwind-merge)
 - **Icons:** Lucide React, plus the Whitehorn emblem (`WhitehornEmblem` in `Header.tsx`)
 - **Styling:** Tailwind CSS v4 with oklch design tokens
 - **Deployment:** GitHub Pages (static export, basePath `/whitehorn` on Actions)
@@ -46,7 +46,7 @@ src/
   components/       # React components
     sites/<site>/   # Source-specific components, including extracted SVGs
   lib/
-    utils.ts        # cn() utility (shadcn)
+    utils.ts        # cn() utility (clsx + tailwind-merge)
 public/
   sites/<site>/     # Source-specific images, fonts, video, and other assets
 .agents/

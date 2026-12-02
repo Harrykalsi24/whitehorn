@@ -16,17 +16,12 @@ export interface ProductItem {
 export interface CategoryItem {
   name: string;
   slug: string;
-  emoji: string;
   count: number;
-  gradient: string;
-  titleColor: string;
-  hoverBorder: string;
 }
 
 export interface FilterCategory {
   label: string;
   slug: string;
-  count?: number;
 }
 
 export function withBasePath(path: string): string {
@@ -38,25 +33,15 @@ export function withBasePath(path: string): string {
 
 export const STORE_INFO = {
   name: "Whitehorn's Liquor Store",
-  tagline: "Wine, Beer & Spirits",
-  legalName: "Whitehorn's Liquor Store",
-  addressLine1: "4525 52 Street NE, Unit 9",
-  addressDisplay: "4525 52 Street NE, Unit 9",
-  cityProvince: "Calgary, AB T1Y 7M3",
-  country: "Canada",
   fullAddress: "4525 52 Street NE, Unit 9, Calgary, AB T1Y 7M3, Canada",
-  cityFull: "Calgary, Alberta",
-  neighborhood: "Whitehorn, Calgary NE",
   hours: "10:00 AM–2:00 AM daily",
-  hoursShort: "10 AM–2 AM",
   phoneDisplay: "(403) 568-1551",
-  phoneIntl: "+1 (403) 568-1551",
   phoneHref: "tel:+14035681551",
   mapsUrl: "https://maps.app.goo.gl/q1tyEWsur1xp2ffg7",
 } as const;
 
 export const FILTER_CATEGORIES: FilterCategory[] = [
-  { label: "All Bottles", slug: "all", count: 8 },
+  { label: "All Bottles", slug: "all" },
   { label: "Wine", slug: "wine" },
   { label: "Champagne & Sparkling", slug: "champagne" },
   { label: "Whiskey", slug: "whiskey" },
@@ -195,99 +180,53 @@ export const BROWSE_CATEGORIES: CategoryItem[] = [
   {
     name: "Wine",
     slug: "wine",
-    emoji: "🍷",
     count: 0,
-    gradient: "from-rose-50 to-stone-50",
-    titleColor: "text-rose-900",
-    hoverBorder: "hover:border-rose-400",
   },
   {
     name: "Champagne & Sparkling",
     slug: "champagne",
-    emoji: "🍾",
     count: 3,
-    gradient: "from-amber-50 to-stone-50",
-    titleColor: "text-amber-900",
-    hoverBorder: "hover:border-amber-400",
   },
   {
     name: "Whiskey",
     slug: "whiskey",
-    emoji: "🥃",
     count: 0,
-    gradient: "from-orange-50 to-stone-50",
-    titleColor: "text-orange-950",
-    hoverBorder: "hover:border-orange-400",
   },
   {
     name: "Tequila & Mezcal",
     slug: "tequila",
-    emoji: "🌵",
     count: 0,
-    gradient: "from-lime-50 to-stone-50",
-    titleColor: "text-emerald-950",
-    hoverBorder: "hover:border-lime-500",
   },
   {
     name: "Vodka",
     slug: "vodka",
-    emoji: "🍸",
     count: 2,
-    gradient: "from-sky-50 to-stone-50",
-    titleColor: "text-sky-950",
-    hoverBorder: "hover:border-sky-400",
   },
   {
     name: "Gin",
     slug: "gin",
-    emoji: "🌿",
     count: 0,
-    gradient: "from-teal-50 to-stone-50",
-    titleColor: "text-teal-950",
-    hoverBorder: "hover:border-teal-400",
   },
   {
     name: "Rum",
     slug: "rum",
-    emoji: "🍹",
     count: 0,
-    gradient: "from-amber-50 to-yellow-50",
-    titleColor: "text-amber-950",
-    hoverBorder: "hover:border-amber-500",
   },
   {
     name: "Beer & Cider",
     slug: "beer",
-    emoji: "🍺",
     count: 1,
-    gradient: "from-amber-50 to-stone-50",
-    titleColor: "text-amber-900",
-    hoverBorder: "hover:border-amber-400",
   },
   {
     name: "Non-Alcoholic & Mixers",
     slug: "non-alcoholic",
-    emoji: "🥤",
     count: 2,
-    gradient: "from-emerald-50 to-stone-50",
-    titleColor: "text-emerald-900",
-    hoverBorder: "hover:border-emerald-400",
   },
 ];
 
 /** Look up a single product by its URL slug. */
 export function getProductBySlug(slug: string): ProductItem | undefined {
   return FEATURED_PRODUCTS.find((product) => product.slug === slug);
-}
-
-/** Filter products by category slug, or return all when slug is "all" or empty. */
-export function getProductsByCategory(categorySlug: string): ProductItem[] {
-  if (!categorySlug || categorySlug === "all") {
-    return FEATURED_PRODUCTS;
-  }
-  return FEATURED_PRODUCTS.filter(
-    (product) => product.categorySlug === categorySlug
-  );
 }
 
 /** Return related products from the same category, excluding the given slug. */

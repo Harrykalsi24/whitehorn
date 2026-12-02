@@ -9,7 +9,7 @@ export default function HomePage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-alabaster">
+      <main className="flex-1">
         <div className="space-y-12 sm:space-y-16">
           <HeroSection />
           <CategoryShowcase />
