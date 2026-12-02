@@ -8,8 +8,6 @@ export interface ProductItem {
   region?: string;
   abv: string;
   price: number;
-  rating: string;
-  ratingCount?: number;
   inStock?: boolean;
   tastingNotes?: string;
   image: string;
@@ -59,14 +57,14 @@ export const STORE_INFO = {
 } as const;
 
 export const FILTER_CATEGORIES: FilterCategory[] = [
-  { label: "All Bottles", slug: "all", count: 48 },
+  { label: "All Bottles", slug: "all", count: 8 },
   { label: "Wine", slug: "wine" },
   { label: "Champagne & Sparkling", slug: "champagne" },
   { label: "Whiskey", slug: "whiskey" },
   { label: "Tequila & Mezcal", slug: "tequila" },
   { label: "Vodka", slug: "vodka" },
-  { label: "Gin", slug: "gins" },
-  { label: "Rum", slug: "rums" },
+  { label: "Gin", slug: "gin" },
+  { label: "Rum", slug: "rum" },
   { label: "Beer & Cider", slug: "beer" },
   { label: "Non-Alcoholic & Mixers", slug: "non-alcoholic" },
 ];
@@ -82,8 +80,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     region: "Åhus, Skåne",
     abv: "40.0%",
     price: 28.99,
-    rating: "4.90",
-    ratingCount: 18,
     inStock: true,
     tastingNotes:
       "Classic Swedish winter wheat vodka produced using continuous single-source distillation. Rich, full-bodied and complex, yet smooth and mellow with a distinct character of grain, followed by a hint of dried fruit.",
@@ -100,8 +96,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     region: "Montagne de Reims, Champagne",
     abv: "12.5%",
     price: 65.0,
-    rating: "4.90",
-    ratingCount: 14,
     inStock: true,
     tastingNotes:
       "Artisanal grower Champagne blending Pinot Noir, Chardonnay, and Meunier. Crisp orchard pear, toasted brioche, chalky minerality, and a vibrant, persistent finish.",
@@ -118,8 +112,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     region: "Épernay, Champagne",
     abv: "12.5%",
     price: 65.0,
-    rating: "4.90",
-    ratingCount: 11,
     inStock: true,
     tastingNotes:
       "Creamy, fine-beaded mousse with delicate aromas of white blossom, Mirabelle plum, honeyed brioche, and fresh citrus zest.",
@@ -136,8 +128,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     region: "Mareuil-sur-Aÿ, Champagne",
     abv: "12.5%",
     price: 89.99,
-    rating: "4.90",
-    ratingCount: 22,
     inStock: true,
     tastingNotes:
       "Refined, balanced cuvée offering bright notes of ripe pear, floral honeysuckle, toasted almond, and lively acidity.",
@@ -154,8 +144,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     region: "National",
     abv: "0.0%",
     price: 5.29,
-    rating: "4.90",
-    ratingCount: 9,
     inStock: true,
     tastingNotes:
       "Crisp, effervescent sparkling club soda with balanced mineral salts—ideal for highballs, spritzes, and late-night mixers.",
@@ -172,8 +160,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     region: "North America",
     abv: "0.0%",
     price: 5.29,
-    rating: "4.90",
-    ratingCount: 12,
     inStock: true,
     tastingNotes:
       "Classic cola refreshment with zero sugar, chilled and ready for rum, bourbon, or whiskey highballs.",
@@ -190,8 +176,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     region: "Mexico City",
     abv: "4.6%",
     price: 16.99,
-    rating: "4.90",
-    ratingCount: 31,
     inStock: true,
     tastingNotes:
       "Light, crisp, golden Mexican pale lager brewed with barley malt, corn, and hops. Best served ice-cold with a fresh wedge of lime.",
@@ -208,8 +192,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     region: "Picardy & Cognac",
     abv: "40.0%",
     price: 49.99,
-    rating: "4.90",
-    ratingCount: 24,
     inStock: true,
     tastingNotes:
       "Distilled from soft winter wheat from Picardy and blended with Gensac spring water. Silky texture with subtle almond sweetness and a clean, bright finish.",
@@ -223,7 +205,7 @@ export const BROWSE_CATEGORIES: CategoryItem[] = [
     name: "Wine",
     slug: "wine",
     emoji: "🍷",
-    count: 26,
+    count: 0,
     gradient: "from-rose-50 to-stone-50",
     titleColor: "text-rose-900",
     hoverBorder: "hover:border-rose-400",
@@ -241,7 +223,7 @@ export const BROWSE_CATEGORIES: CategoryItem[] = [
     name: "Whiskey",
     slug: "whiskey",
     emoji: "🥃",
-    count: 10,
+    count: 0,
     gradient: "from-orange-50 to-stone-50",
     titleColor: "text-orange-950",
     hoverBorder: "hover:border-orange-400",
@@ -250,7 +232,7 @@ export const BROWSE_CATEGORIES: CategoryItem[] = [
     name: "Tequila & Mezcal",
     slug: "tequila",
     emoji: "🌵",
-    count: 4,
+    count: 0,
     gradient: "from-lime-50 to-stone-50",
     titleColor: "text-emerald-950",
     hoverBorder: "hover:border-lime-500",
@@ -259,25 +241,25 @@ export const BROWSE_CATEGORIES: CategoryItem[] = [
     name: "Vodka",
     slug: "vodka",
     emoji: "🍸",
-    count: 3,
+    count: 2,
     gradient: "from-sky-50 to-stone-50",
     titleColor: "text-sky-950",
     hoverBorder: "hover:border-sky-400",
   },
   {
     name: "Gin",
-    slug: "gins",
+    slug: "gin",
     emoji: "🌿",
-    count: 1,
+    count: 0,
     gradient: "from-teal-50 to-stone-50",
     titleColor: "text-teal-950",
     hoverBorder: "hover:border-teal-400",
   },
   {
     name: "Rum",
-    slug: "rums",
+    slug: "rum",
     emoji: "🍹",
-    count: 3,
+    count: 0,
     gradient: "from-amber-50 to-yellow-50",
     titleColor: "text-amber-950",
     hoverBorder: "hover:border-amber-500",
@@ -286,7 +268,7 @@ export const BROWSE_CATEGORIES: CategoryItem[] = [
     name: "Beer & Cider",
     slug: "beer",
     emoji: "🍺",
-    count: 3,
+    count: 1,
     gradient: "from-amber-50 to-stone-50",
     titleColor: "text-amber-900",
     hoverBorder: "hover:border-amber-400",
@@ -295,7 +277,7 @@ export const BROWSE_CATEGORIES: CategoryItem[] = [
     name: "Non-Alcoholic & Mixers",
     slug: "non-alcoholic",
     emoji: "🥤",
-    count: 3,
+    count: 2,
     gradient: "from-emerald-50 to-stone-50",
     titleColor: "text-emerald-900",
     hoverBorder: "hover:border-emerald-400",

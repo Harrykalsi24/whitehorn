@@ -23,9 +23,9 @@ body:
       label: Steps to Reproduce
       description: Step-by-step instructions to reproduce the behavior.
       placeholder: |
-        1. Run `/clone-website https://example.com`
-        2. Wait for agents to finish
-        3. See error in terminal...
+        1. Open https://harrykalsi24.github.io/whitehorn/shop
+        2. Click on a bottle / filter
+        3. See error...
     validations:
       required: true
 
@@ -46,11 +46,11 @@ body:
       required: true
 
   - type: input
-    id: target-url
+    id: page-url
     attributes:
-      label: Target URL
-      description: The website URL you were trying to clone (if applicable).
-      placeholder: https://example.com
+      label: Page URL
+      description: The Whitehorn page where the bug happens (if applicable).
+      placeholder: https://harrykalsi24.github.io/whitehorn/shop
 
   - type: dropdown
     id: os
@@ -71,13 +71,6 @@ body:
       placeholder: v24.x.x
     validations:
       required: true
-
-  - type: input
-    id: claude-code-version
-    attributes:
-      label: Claude Code Version
-      description: Run `claude --version` to find this.
-      placeholder: 1.x.x
 
   - type: textarea
     id: additional

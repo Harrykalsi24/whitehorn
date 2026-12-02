@@ -8,17 +8,17 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# Website Reverse-Engineer Template
+# Whitehorn's Liquor Store
 
 ## What This Is
-A reusable template for reverse-engineering any website into a clean, modern Next.js codebase using AI coding agents. The Next.js + shadcn/ui + Tailwind v4 base is pre-scaffolded — just run `/clone-website <url1> [<url2> ...]`.
+The official storefront for **Whitehorn's Liquor Store** (4525 52 Street NE, Unit 9, Calgary, AB — open 10:00 AM–2:00 AM daily). A Next.js 16 static export, deployed to GitHub Pages. Catalogue data lives in `src/components/sites/whitehorn/data.ts` — 8 featured products; counts, slugs, prices, and store details must stay truthful to the real shop, never invented.
 
 ## Tech Stack
 - **Framework:** Next.js 16 (App Router, React 19, TypeScript strict)
 - **UI:** shadcn/ui (Base UI primitives, Tailwind CSS v4, `cn()` utility)
-- **Icons:** Lucide React (default — will be replaced/supplemented by extracted SVGs)
+- **Icons:** Lucide React, plus the Whitehorn emblem (`WhitehornEmblem` in `Header.tsx`)
 - **Styling:** Tailwind CSS v4 with oklch design tokens
-- **Deployment:** Vercel
+- **Deployment:** GitHub Pages (static export, basePath `/whitehorn` on Actions)
 
 ## Commands
 - `npm run dev` — Start dev server
@@ -35,9 +35,8 @@ A reusable template for reverse-engineering any website into a clean, modern Nex
 - Responsive: mobile-first
 
 ## Design Principles
-- **Pixel-perfect emulation** — match the target's spacing, colors, typography exactly
-- **No personal aesthetic changes during emulation phase** — match 1:1 first, customize later
-- **Real content** — use actual text and assets from the target site, not placeholders
+- **Truthful storefront** — only verified store details and real catalogue items; no invented reviews, ratings, awards, or delivery claims
+- **Real content** — use actual text and assets from the store, not placeholders
 - **Beauty-first** — every pixel matters
 
 ## Project Structure
@@ -66,5 +65,5 @@ scripts/            # Asset download scripts
 ```
 
 ## Agent Workflow
-- Edit `.agents/skills/clone-website/` for cloning-workflow changes. It is the canonical skill used by Codex, Cursor, and OpenCode.
-- Keep `.claude/commands/clone-website.md` as a thin Claude Code bridge to the canonical skill; do not duplicate the workflow there.
+- Catalogue changes go through `src/components/sites/whitehorn/data.ts`; keep counts, slugs, prices, and store details truthful to the real shop.
+- Do not modify `.agents/skills/clone-website/` or `.claude/commands/clone-website.md` — they are the frozen cloning workflow this storefront was built from, not storefront code.

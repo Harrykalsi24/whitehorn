@@ -36,11 +36,13 @@ body:
     attributes:
       label: Category
       options:
-        - Cloning pipeline
-        - Asset extraction
-        - Component generation
+        - Catalogue
+        - Product page
+        - Store info / hours
+        - Design
+        - Performance
+        - Accessibility
         - Documentation
-        - Developer experience
         - Other
 
   - type: textarea
