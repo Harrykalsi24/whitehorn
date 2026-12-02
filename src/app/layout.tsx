@@ -32,6 +32,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://harrykalsi24.github.io/whitehorn"),
   title: {
     default: `${STORE_INFO.name} | Calgary NE Spirits, Wine & Beer`,
     template: `%s | ${STORE_INFO.name}`,
@@ -53,12 +54,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_CA",
     siteName: STORE_INFO.name,
+    url: "/",
+    images: [
+      {
+        url: "/sites/whitehorn/absolut-vodka.webp",
+        width: 1000,
+        height: 1317,
+        alt: "Absolut Vodka at Whitehorn's Liquor Store",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${STORE_INFO.name} | Calgary NE`,
     description:
       "Neighbourhood bottle shop at 4525 52 Street NE, Unit 9, Calgary. Open 10:00 AM–2:00 AM daily.",
+    images: ["/sites/whitehorn/absolut-vodka.webp"],
   },
   robots: {
     index: true,
@@ -75,6 +86,9 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "LiquorStore",
     name: STORE_INFO.name,
+    url: "https://harrykalsi24.github.io/whitehorn/",
+    image:
+      "https://harrykalsi24.github.io/whitehorn/sites/whitehorn/absolut-vodka.webp",
     address: {
       "@type": "PostalAddress",
       streetAddress: "4525 52 Street NE, Unit 9",
@@ -83,8 +97,15 @@ export default function RootLayout({
       postalCode: "T1Y 7M3",
       addressCountry: "CA",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 51.09214,
+      longitude: -113.9587,
+    },
     telephone: "+1-403-568-1551",
     hasMap: STORE_INFO.mapsUrl,
+    // Overnight hours split into two specs — a single 10:00–02:00 range
+    // (closes before opens) is flagged as invalid by validators.
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -98,6 +119,20 @@ export default function RootLayout({
           "Sunday",
         ],
         opens: "10:00",
+        closes: "24:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "00:00",
         closes: "02:00",
       },
     ],

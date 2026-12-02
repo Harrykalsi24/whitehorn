@@ -117,7 +117,9 @@ export default function AboutPage() {
                       {cat.name}
                     </h3>
                     <p className="mt-0.5 text-sm text-ink-muted">
-                      Browse {cat.name.toLowerCase()} in store
+                      {cat.count === 0
+                        ? "0 in stock — call to order"
+                        : `Browse ${cat.name.toLowerCase()} in store`}
                     </p>
                   </div>
                   <span className="font-price text-xs font-semibold text-ink bg-stone-ground border border-hairline rounded px-2.5 py-1">

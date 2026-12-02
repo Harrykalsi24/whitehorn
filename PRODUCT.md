@@ -28,7 +28,7 @@ An independent, neighbourhood bottle shop on 52 Street NE in Whitehorn, Calgary,
 
 ## Capabilities and Constraints
 
-- Preserve 100% of the existing product catalogue (`src/components/sites/whitehorn/data.ts` — 8 `FEATURED_PRODUCTS`, 9 `BROWSE_CATEGORIES`, 10 `FILTER_CATEGORIES`, and all 8 product images in `public/sites/whitehorn/`).
+- Preserve 100% of the existing product catalogue (`src/components/sites/whitehorn/data.ts` — 8 `FEATURED_PRODUCTS`, 9 `BROWSE_CATEGORIES`, 10 `FILTER_CATEGORIES`, and all 8 product images + 8 thumbnails in `public/sites/whitehorn/`).
 - Preserve and refine search, category filtering, origin/price filtering, sorting, and `/shop/[slug]` product detail pages.
 - Zero references to MH2 Liquor Store or Uber Eats anywhere in the active codebase or assets.
 - Do not modify `.agents/skills/clone-website/` or `.claude/commands/clone-website.md`.
@@ -41,7 +41,7 @@ An independent, neighbourhood bottle shop on 52 Street NE in Whitehorn, Calgary,
 
 ## Evidence on Hand
 
-- Product catalogue & images: `src/components/sites/whitehorn/data.ts` and `public/sites/whitehorn/` (8 products, 8 images).
+- Product catalogue & images: `src/components/sites/whitehorn/data.ts` and `public/sites/whitehorn/` (8 products, 8 images + 8 thumbnails).
 - Verified address & phone: `4525 52 Street NE, Unit 9, Calgary, AB T1Y 7M3`, `(403) 568-1551`.
 - Absences (must NOT be fabricated): no indexed public customer reviews/testimonials, no delivery integration, no awards/ratings.
 

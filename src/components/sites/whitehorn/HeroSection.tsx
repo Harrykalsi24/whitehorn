@@ -103,6 +103,7 @@ export function HeroSection() {
                   <Link
                     key={item.slug}
                     href={`/shop/${item.slug}`}
+                    prefetch={false}
                     className="group flex items-center gap-4 rounded-md border border-white/10 bg-juniper-900/70 hover:bg-juniper-800 p-3 transition-colors"
                   >
                     <div className="relative h-16 w-16 shrink-0 rounded bg-white p-1.5">
@@ -116,7 +117,7 @@ export function HeroSection() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-xs text-juniper-200 capitalize">
-                        {item.category.replace("-", " ")} · {item.volume}
+                        {item.categorySlug.replace("-", " ")} · {item.volume}
                       </p>
                       <h3 className="disp text-sm font-bold text-white truncate group-hover:text-amber-400 transition-colors">
                         {item.name}

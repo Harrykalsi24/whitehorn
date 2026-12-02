@@ -41,7 +41,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
         <div className="flex flex-1 flex-col justify-between p-4 sm:p-5 gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2 text-xs font-medium text-ink-muted">
-              <span className="capitalize">{product.category.replace("-", " ")}</span>
+              <span className="capitalize">{product.categorySlug.replace("-", " ")}</span>
               {product.abv && (
                 <span className="font-price text-ink-muted">{product.abv}</span>
               )}

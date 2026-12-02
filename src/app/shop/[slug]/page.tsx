@@ -77,7 +77,7 @@ export default async function ProductDetailPage({
               href={`/shop?category=${product.categorySlug}`}
               className="capitalize hover:text-ink transition-colors"
             >
-              {product.category}
+              {product.categorySlug}
             </Link>
           </nav>
 
@@ -100,7 +100,7 @@ export default async function ProductDetailPage({
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                   <span className="rounded bg-juniper-100 text-juniper-900 px-2.5 py-1 capitalize">
-                    {product.category.replace("-", " ")}
+                    {product.categorySlug.replace("-", " ")}
                   </span>
                   <span className="rounded bg-white border border-hairline text-ink px-2.5 py-1">
                     {product.volume}

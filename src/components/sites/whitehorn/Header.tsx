@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Clock, MapPin, Menu, Phone, X } from "lucide-react";
@@ -48,6 +48,9 @@ export function WhitehornEmblem({ className }: { className?: string }) {
 export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -56,6 +59,19 @@ export function Header() {
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, []);
+
+  // Move focus into the drawer on open; return it to the menu button on close.
+  useEffect(() => {
+    if (mobileOpen) {
+      wasOpenRef.current = true;
+      drawerRef.current
+        ?.querySelector<HTMLAnchorElement>("a")
+        ?.focus();
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      menuButtonRef.current?.focus();
+    }
+  }, [mobileOpen]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-stone-ground/95 backdrop-blur-md">
@@ -152,6 +168,7 @@ export function Header() {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
@@ -164,7 +181,10 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-hairline bg-stone-surface px-4 py-4 space-y-3">
+        <div
+          ref={drawerRef}
+          className="lg:hidden border-t border-hairline bg-stone-surface px-4 py-4 space-y-3"
+        >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const active =

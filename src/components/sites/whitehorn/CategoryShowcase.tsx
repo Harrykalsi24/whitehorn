@@ -35,7 +35,9 @@ export function CategoryShowcase() {
                   {category.name}
                 </h3>
                 <p className="mt-0.5 text-sm text-ink-muted">
-                  Explore {category.name.toLowerCase()} selection
+                  {category.count === 0
+                    ? "0 in stock — call to order"
+                    : `Explore ${category.name.toLowerCase()} selection`}
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">

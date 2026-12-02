@@ -1,9 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { MapPin, Phone, Search, SlidersHorizontal, X } from "lucide-react";
-import { FEATURED_PRODUCTS, FILTER_CATEGORIES, STORE_INFO } from "./data";
+import {
+  FEATURED_PRODUCTS,
+  FILTER_CATEGORIES,
+  STORE_INFO,
+  matchesSearch,
+} from "./data";
 import { ProductCard } from "./ProductCard";
 import { cn } from "@/lib/utils";
 
@@ -18,14 +23,28 @@ function parseAbv(abv?: string): number {
 
 export function ShopCatalogClient() {
   const searchParams = useSearchParams();
-  const initialCat = searchParams.get("category") ?? "all";
+  const router = useRouter();
+  const pathname = usePathname();
+  // The aisle lives in the URL (?category=...) so a filtered view is
+  // shareable and Back from a product page restores the filter. The URL
+  // is the source of truth — no state sync needed. Unknown values fall
+  // back to "all" instead of an empty shelf.
+  const paramCat = searchParams.get("category");
+  const category =
+    paramCat && FILTER_CATEGORIES.some((c) => c.slug === paramCat)
+      ? paramCat
+      : "all";
 
-  const [category, setCategory] = useState<string>(initialCat);
   const [origin, setOrigin] = useState<string>("all");
   const [priceBand, setPriceBand] = useState<PriceBand>("all");
   const [inStockOnly, setInStockOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [query, setQuery] = useState<string>("");
+
+  const selectCategory = (slug: string) => {
+    const url = slug === "all" ? pathname : `${pathname}?category=${slug}`;
+    router.replace(url, { scroll: false });
+  };
 
   const origins = useMemo(() => {
     const unique = Array.from(new Set(FEATURED_PRODUCTS.map((p) => p.origin)));
@@ -33,7 +52,6 @@ export function ShopCatalogClient() {
   }, []);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
     const list = FEATURED_PRODUCTS.filter((p) => {
       if (category !== "all" && p.categorySlug !== category) return false;
       if (origin !== "all" && p.origin !== origin) return false;
@@ -41,19 +59,7 @@ export function ShopCatalogClient() {
       if (priceBand === "under-25" && p.price >= 25) return false;
       if (priceBand === "25-60" && (p.price < 25 || p.price > 60)) return false;
       if (priceBand === "over-60" && p.price <= 60) return false;
-      if (q) {
-        const hay = [
-          p.name,
-          p.category,
-          p.origin,
-          p.region ?? "",
-          p.volume,
-          p.tastingNotes ?? "",
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
+      if (!matchesSearch(p, query)) return false;
       return true;
     });
 
@@ -67,12 +73,12 @@ export function ShopCatalogClient() {
   }, [category, origin, priceBand, inStockOnly, sortBy, query]);
 
   const resetAll = () => {
-    setCategory("all");
     setOrigin("all");
     setPriceBand("all");
     setInStockOnly(false);
     setSortBy("featured");
     setQuery("");
+    router.replace(pathname, { scroll: false });
   };
 
   return (
@@ -132,7 +138,8 @@ export function ShopCatalogClient() {
                   <button
                     key={cat.slug}
                     type="button"
-                    onClick={() => setCategory(cat.slug)}
+                    aria-pressed={active}
+                    onClick={() => selectCategory(cat.slug)}
                     className={cn(
                       "flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium transition-colors text-left",
                       active
@@ -183,6 +190,7 @@ export function ShopCatalogClient() {
                 <button
                   key={val}
                   type="button"
+                  aria-pressed={priceBand === val}
                   onClick={() => setPriceBand(val)}
                   className={cn(
                     "w-full rounded-md px-3 py-2 text-sm font-medium text-left transition-colors",

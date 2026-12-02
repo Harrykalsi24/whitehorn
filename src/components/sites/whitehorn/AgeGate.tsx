@@ -1,29 +1,58 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { WhitehornEmblem } from "./Header";
 
 /**
  * Age gate: a small centred box over the live site, shown on every
  * full page load / refresh. No persistence — refreshing asks again.
  * "Yes" dismisses it; "No" shows a polite stop screen inside the box.
+ * Focus is trapped inside the dialog while it is open.
  */
 export function AgeGate() {
   const [verified, setVerified] = useState(false);
   const [declined, setDeclined] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const declinedHeadingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (verified) return;
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
     };
   }, [verified]);
+
+  useEffect(() => {
+    if (declined) declinedHeadingRef.current?.focus();
+  }, [declined]);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== "Tab" || !dialogRef.current) return;
+    const focusable = Array.from(
+      dialogRef.current.querySelectorAll<HTMLElement>(
+        "button, a[href], [tabindex]:not([tabindex='-1'])"
+      )
+    ).filter((el) => !el.hasAttribute("disabled"));
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
 
   if (verified) return null;
 
   return (
     <div
+      ref={dialogRef}
+      onKeyDown={onKeyDown}
       className="fixed inset-0 z-50 flex items-center justify-center bg-juniper-950/60 backdrop-blur-sm px-5"
       role="dialog"
       aria-modal="true"
@@ -35,7 +64,9 @@ export function AgeGate() {
           <>
             <h2
               id="age-gate-title"
-              className="disp mt-5 text-2xl font-extrabold leading-tight text-ink"
+              ref={declinedHeadingRef}
+              tabIndex={-1}
+              className="disp mt-5 text-2xl font-extrabold leading-tight text-ink focus:outline-none"
             >
               Come back when you&rsquo;re 18.
             </h2>

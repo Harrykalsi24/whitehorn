@@ -1,7 +1,6 @@
 export interface ProductItem {
   slug: string;
   name: string;
-  category: string;
   categorySlug: string;
   volume: string;
   origin: string;
@@ -33,7 +32,7 @@ export function withBasePath(path: string): string {
 
 /** Small thumbnail variant of a product image (128px wide, for 64px slots). */
 export function thumbFor(image: string): string {
-  return image.replace(/\.(jpg|jpeg|png)$/i, "-thumb.jpg");
+  return image.replace(/\.(jpg|jpeg|png|webp)$/i, "-thumb.webp");
 }
 
 export const STORE_INFO = {
@@ -62,7 +61,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
   {
     slug: "absolut-vodka",
     name: "Absolut Vodka",
-    category: "vodka",
     categorySlug: "vodka",
     volume: "750 ml",
     origin: "Sweden",
@@ -72,12 +70,11 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Classic Swedish winter wheat vodka produced using continuous single-source distillation. Rich, full-bodied and complex, yet smooth and mellow with a distinct character of grain, followed by a hint of dried fruit.",
-    image: "/sites/whitehorn/absolut-vodka.jpg",
+    image: "/sites/whitehorn/absolut-vodka.webp",
   },
   {
     slug: "bereche-fils-champagne-brut-reserve",
     name: "Bérèche & Fils Champagne Brut Réserve",
-    category: "champagne",
     categorySlug: "champagne",
     volume: "750 ml",
     origin: "France",
@@ -87,12 +84,11 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Artisanal grower Champagne blending Pinot Noir, Chardonnay, and Meunier. Crisp orchard pear, toasted brioche, chalky minerality, and a vibrant, persistent finish.",
-    image: "/sites/whitehorn/bereche-champagne.jpg",
+    image: "/sites/whitehorn/bereche-champagne.webp",
   },
   {
     slug: "besserat-de-bellefon-bleu-brut-champagne",
     name: "Besserat de Bellefon Bleu Brut Champagne",
-    category: "champagne",
     categorySlug: "champagne",
     volume: "750 ml",
     origin: "France",
@@ -102,12 +98,11 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Creamy, fine-beaded mousse with delicate aromas of white blossom, Mirabelle plum, honeyed brioche, and fresh citrus zest.",
-    image: "/sites/whitehorn/besserat-champagne.jpg",
+    image: "/sites/whitehorn/besserat-champagne.webp",
   },
   {
     slug: "billecart-salmon-brut-reserve-champagne",
     name: "Billecart-Salmon Brut Réserve Champagne",
-    category: "champagne",
     categorySlug: "champagne",
     volume: "750 ml",
     origin: "France",
@@ -117,12 +112,11 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Refined, balanced cuvée offering bright notes of ripe pear, floral honeysuckle, toasted almond, and lively acidity.",
-    image: "/sites/whitehorn/billecart-champagne.jpg",
+    image: "/sites/whitehorn/billecart-champagne.webp",
   },
   {
     slug: "canada-dry-club-soda-2l",
     name: "Canada Dry Club Soda",
-    category: "non-alcoholic",
     categorySlug: "non-alcoholic",
     volume: "2 L",
     origin: "Canada",
@@ -132,12 +126,11 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Crisp, effervescent sparkling club soda with balanced mineral salts—ideal for highballs, spritzes, and late-night mixers.",
-    image: "/sites/whitehorn/canada-dry-club-soda.jpg",
+    image: "/sites/whitehorn/canada-dry-club-soda.webp",
   },
   {
     slug: "coca-cola-zero-sugar-2l",
     name: "Coca-Cola Zero Sugar Soda",
-    category: "non-alcoholic",
     categorySlug: "non-alcoholic",
     volume: "2 L",
     origin: "United States",
@@ -147,12 +140,11 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Classic cola refreshment with zero sugar, chilled and ready for rum, bourbon, or whiskey highballs.",
-    image: "/sites/whitehorn/coca-cola-zero.jpg",
+    image: "/sites/whitehorn/coca-cola-zero.webp",
   },
   {
     slug: "corona-extra",
     name: "Corona Extra",
-    category: "beer",
     categorySlug: "beer",
     volume: "6 x 330 ml",
     origin: "Mexico",
@@ -162,12 +154,11 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Light, crisp, golden Mexican pale lager brewed with barley malt, corn, and hops. Best served ice-cold with a fresh wedge of lime.",
-    image: "/sites/whitehorn/corona-extra.jpg",
+    image: "/sites/whitehorn/corona-extra.webp",
   },
   {
     slug: "grey-goose-vodka",
     name: "Grey Goose Vodka",
-    category: "vodka",
     categorySlug: "vodka",
     volume: "750 ml",
     origin: "France",
@@ -177,61 +168,51 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Distilled from soft winter wheat from Picardy and blended with Gensac spring water. Silky texture with subtle almond sweetness and a clean, bright finish.",
-    image: "/sites/whitehorn/grey-goose-vodka.jpg",
+    image: "/sites/whitehorn/grey-goose-vodka.webp",
   },
 ];
 
-export const BROWSE_CATEGORIES: CategoryItem[] = [
-  {
-    name: "Wine",
-    slug: "wine",
-    count: 0,
-  },
-  {
-    name: "Champagne & Sparkling",
-    slug: "champagne",
-    count: 3,
-  },
-  {
-    name: "Whiskey",
-    slug: "whiskey",
-    count: 0,
-  },
-  {
-    name: "Tequila & Mezcal",
-    slug: "tequila",
-    count: 0,
-  },
-  {
-    name: "Vodka",
-    slug: "vodka",
-    count: 2,
-  },
-  {
-    name: "Gin",
-    slug: "gin",
-    count: 0,
-  },
-  {
-    name: "Rum",
-    slug: "rum",
-    count: 0,
-  },
-  {
-    name: "Beer & Cider",
-    slug: "beer",
-    count: 1,
-  },
-  {
-    name: "Non-Alcoholic & Mixers",
-    slug: "non-alcoholic",
-    count: 2,
-  },
+/** Aisle list (name + slug only). Counts are derived from FEATURED_PRODUCTS
+ * below so the browse numbers can never drift from the real catalogue. */
+const AISLES: Array<{ name: string; slug: string }> = [
+  { name: "Wine", slug: "wine" },
+  { name: "Champagne & Sparkling", slug: "champagne" },
+  { name: "Whiskey", slug: "whiskey" },
+  { name: "Tequila & Mezcal", slug: "tequila" },
+  { name: "Vodka", slug: "vodka" },
+  { name: "Gin", slug: "gin" },
+  { name: "Rum", slug: "rum" },
+  { name: "Beer & Cider", slug: "beer" },
+  { name: "Non-Alcoholic & Mixers", slug: "non-alcoholic" },
 ];
+
+export const BROWSE_CATEGORIES: CategoryItem[] = AISLES.map((aisle) => ({
+  ...aisle,
+  count: FEATURED_PRODUCTS.filter((p) => p.categorySlug === aisle.slug).length,
+}));
 
 /** Look up a single product by its URL slug. */
 export function getProductBySlug(slug: string): ProductItem | undefined {
   return FEATURED_PRODUCTS.find((product) => product.slug === slug);
+}
+
+/** Shared catalogue search: name, aisle, origin, region, size, tasting notes.
+ * Used by both the home featured list and the shop catalogue so a query
+ * finds the same bottles on both pages. */
+export function matchesSearch(product: ProductItem, query: string): boolean {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  const hay = [
+    product.name,
+    product.categorySlug,
+    product.origin,
+    product.region ?? "",
+    product.volume,
+    product.tastingNotes ?? "",
+  ]
+    .join(" ")
+    .toLowerCase();
+  return hay.includes(q);
 }
 
 /** Return related products from the same category, excluding the given slug. */

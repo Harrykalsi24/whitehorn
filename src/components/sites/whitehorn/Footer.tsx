@@ -79,6 +79,7 @@ export function Footer() {
                 <li key={cat.slug}>
                   <Link
                     href={`/shop?category=${cat.slug}`}
+                    prefetch={false}
                     className="hover:text-white transition-colors"
                   >
                     {cat.name}

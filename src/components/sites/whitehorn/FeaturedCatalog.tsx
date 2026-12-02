@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
-import { FEATURED_PRODUCTS, FILTER_CATEGORIES } from "./data";
+import { FEATURED_PRODUCTS, FILTER_CATEGORIES, matchesSearch } from "./data";
 import { ProductCard } from "./ProductCard";
 import { cn } from "@/lib/utils";
 
@@ -12,17 +12,10 @@ export function FeaturedCatalog() {
   const [query, setQuery] = useState<string>("");
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
     return FEATURED_PRODUCTS.filter((item) => {
       const matchesCat =
         selectedCategory === "all" || item.categorySlug === selectedCategory;
-      const matchesQuery =
-        !q ||
-        item.name.toLowerCase().includes(q) ||
-        item.origin.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q) ||
-        item.volume.toLowerCase().includes(q);
-      return matchesCat && matchesQuery;
+      return matchesCat && matchesSearch(item, query);
     });
   }, [selectedCategory, query]);
 
@@ -70,6 +63,7 @@ export function FeaturedCatalog() {
               <button
                 key={cat.slug}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setSelectedCategory(cat.slug)}
                 className={cn(
                   "shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors border",
