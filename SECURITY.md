@@ -30,3 +30,15 @@ Security reports may cover:
 
 Third-party services and vulnerabilities in unrelated websites are outside
 this project's security scope.
+
+## Hosting and abuse resilience
+
+This site is a static export (`next build`, `output: "export"`) served by
+GitHub Pages. There is no server, no API route, no form, and no user input
+handled anywhere in the codebase, so there is no application layer to
+attack — the only abuse vector is raw traffic volume, which GitHub's CDN
+absorbs. Product images are kept small (progressive JPEG, ~450 KB total)
+so a traffic spike costs little bandwidth. For stronger protection
+(WAF, rate limiting, Under Attack mode), the site would need a custom
+domain fronted by a CDN such as Cloudflare — that is a DNS decision, not
+a code change.

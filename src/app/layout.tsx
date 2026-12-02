@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { STORE_INFO } from "@/components/sites/whitehorn/data";
+import { AgeGate } from "@/components/sites/whitehorn/AgeGate";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -114,6 +115,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <AgeGate />
       </body>
     </html>
   );

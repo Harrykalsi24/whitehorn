@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Clock, ExternalLink, MapPin, Phone } from "lucide-react";
-import { FEATURED_PRODUCTS, STORE_INFO, withBasePath } from "./data";
+import { FEATURED_PRODUCTS, STORE_INFO, thumbFor, withBasePath } from "./data";
 
 export function HeroSection() {
   const spotlightProducts = FEATURED_PRODUCTS.slice(0, 3);
@@ -107,7 +107,7 @@ export function HeroSection() {
                   >
                     <div className="relative h-16 w-16 shrink-0 rounded bg-white p-1.5">
                       <Image
-                        src={withBasePath(item.image)}
+                        src={withBasePath(thumbFor(item.image))}
                         alt={item.name}
                         fill
                         sizes="64px"

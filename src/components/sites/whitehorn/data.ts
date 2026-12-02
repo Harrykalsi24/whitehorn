@@ -31,6 +31,11 @@ export function withBasePath(path: string): string {
     : path;
 }
 
+/** Small thumbnail variant of a product image (128px wide, for 64px slots). */
+export function thumbFor(image: string): string {
+  return image.replace(/\.(jpg|jpeg|png)$/i, "-thumb.jpg");
+}
+
 export const STORE_INFO = {
   name: "Whitehorn's Liquor Store",
   fullAddress: "4525 52 Street NE, Unit 9, Calgary, AB T1Y 7M3, Canada",
@@ -157,7 +162,7 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     inStock: true,
     tastingNotes:
       "Light, crisp, golden Mexican pale lager brewed with barley malt, corn, and hops. Best served ice-cold with a fresh wedge of lime.",
-    image: "/sites/whitehorn/corona-extra.png",
+    image: "/sites/whitehorn/corona-extra.jpg",
   },
   {
     slug: "grey-goose-vodka",
