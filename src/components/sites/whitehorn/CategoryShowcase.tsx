@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BROWSE_CATEGORIES } from "./data";
@@ -18,7 +17,7 @@ export function CategoryShowcase() {
           </div>
           <Link
             href="/shop"
-            className="text-sm font-semibold text-juniper-900 hover:text-amber-700 transition-colors shrink-0"
+            className="shrink-0 whitespace-nowrap text-sm font-semibold text-juniper-900 hover:text-amber-700 transition-colors"
           >
             Open full catalogue →
           </Link>
@@ -36,7 +35,9 @@ export function CategoryShowcase() {
                   {category.name}
                 </h3>
                 <p className="mt-0.5 text-sm text-ink-muted">
-                  Explore {category.name.toLowerCase()} selection
+                  {category.count === 0
+                    ? "0 in stock — call to order"
+                    : `Explore ${category.name.toLowerCase()} selection`}
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">

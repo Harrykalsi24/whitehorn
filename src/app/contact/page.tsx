@@ -1,4 +1,3 @@
-import React from "react";
 import type { Metadata } from "next";
 import { Clock, ExternalLink, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { Header } from "@/components/sites/whitehorn/Header";
@@ -106,7 +105,7 @@ export default function ContactPage() {
                     className="py-3 flex items-center justify-between gap-4 text-sm"
                   >
                     <dt className="font-semibold text-ink">{row.day}</dt>
-                    <dd className="font-price text-ink-muted">{row.hours}</dd>
+                    <dd className="shrink-0 whitespace-nowrap font-price text-ink-muted">{row.hours}</dd>
                   </div>
                 ))}
               </dl>

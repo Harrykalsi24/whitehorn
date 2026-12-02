@@ -7,9 +7,9 @@ import { StoreVisitSection } from "@/components/sites/whitehorn/StoreVisitSectio
 
 export default function HomePage() {
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-stone-ground text-ink">
       <Header />
-      <main className="flex-1 bg-alabaster">
+      <main className="flex-1">
         <div className="space-y-12 sm:space-y-16">
           <HeroSection />
           <CategoryShowcase />
@@ -18,6 +18,6 @@ export default function HomePage() {
         </div>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

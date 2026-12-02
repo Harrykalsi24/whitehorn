@@ -1,15 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Clock, MapPin, Menu, Phone, X } from "lucide-react";
 import { STORE_INFO } from "./data";
 import { cn } from "@/lib/utils";
-
-export interface HeaderProps {
-  className?: string;
-}
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -49,9 +45,12 @@ export function WhitehornEmblem({ className }: { className?: string }) {
   );
 }
 
-export function Header({ className }: HeaderProps) {
+export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -61,20 +60,29 @@ export function Header({ className }: HeaderProps) {
     return () => window.removeEventListener("keydown", handleKey);
   }, []);
 
+  // Move focus into the drawer on open; return it to the menu button on close.
+  useEffect(() => {
+    if (mobileOpen) {
+      wasOpenRef.current = true;
+      drawerRef.current
+        ?.querySelector<HTMLAnchorElement>("a")
+        ?.focus();
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      menuButtonRef.current?.focus();
+    }
+  }, [mobileOpen]);
+
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b border-hairline bg-stone-ground/95 backdrop-blur-md",
-        className
-      )}
-    >
+    <header className="sticky top-0 z-50 border-b border-hairline bg-stone-ground/95 backdrop-blur-md">
       {/* Top Store Strip */}
       <div className="bg-juniper-950 text-white border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-xs">
           <div className="flex items-center gap-4 min-w-0">
             <span className="inline-flex items-center gap-1.5 text-juniper-100 truncate">
               <MapPin className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-              <span className="truncate">4525 52 St NE, Unit 9, Calgary</span>
+              <span className="truncate sm:hidden">4525 52 St NE, Calgary</span>
+              <span className="truncate hidden sm:inline">4525 52 St NE, Unit 9, Calgary</span>
             </span>
             <span className="hidden md:inline-flex items-center gap-1.5 text-juniper-200">
               <Clock className="h-3.5 w-3.5 text-amber-400 shrink-0" />
@@ -122,7 +130,7 @@ export function Header({ className }: HeaderProps) {
 
         <nav
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-1"
+          className="hidden md:flex items-center gap-1"
         >
           {NAV_LINKS.map((link) => {
             const active =
@@ -161,11 +169,12 @@ export function Header({ className }: HeaderProps) {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="lg:hidden inline-flex items-center justify-center rounded-md border border-hairline bg-stone-surface p-2 text-ink hover:bg-white transition-colors"
+          className="md:hidden inline-flex items-center justify-center rounded-md border border-hairline bg-stone-surface p-2 text-ink hover:bg-white transition-colors"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -173,7 +182,10 @@ export function Header({ className }: HeaderProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-hairline bg-stone-surface px-4 py-4 space-y-3">
+        <div
+          ref={drawerRef}
+          className="md:hidden border-t border-hairline bg-stone-surface px-4 py-4 space-y-3"
+        >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const active =

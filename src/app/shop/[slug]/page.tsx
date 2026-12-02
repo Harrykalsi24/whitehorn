@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -78,7 +77,7 @@ export default async function ProductDetailPage({
               href={`/shop?category=${product.categorySlug}`}
               className="capitalize hover:text-ink transition-colors"
             >
-              {product.category}
+              {product.categorySlug}
             </Link>
           </nav>
 
@@ -101,7 +100,7 @@ export default async function ProductDetailPage({
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                   <span className="rounded bg-juniper-100 text-juniper-900 px-2.5 py-1 capitalize">
-                    {product.category.replace("-", " ")}
+                    {product.categorySlug.replace("-", " ")}
                   </span>
                   <span className="rounded bg-white border border-hairline text-ink px-2.5 py-1">
                     {product.volume}
@@ -211,7 +210,7 @@ export default async function ProductDetailPage({
                 <h2 className="disp text-2xl font-bold text-ink">More Bottles in Store</h2>
                 <Link
                   href="/shop"
-                  className="text-sm font-semibold text-juniper-900 hover:text-amber-700 transition-colors"
+                  className="shrink-0 whitespace-nowrap text-sm font-semibold text-juniper-900 hover:text-amber-700 transition-colors"
                 >
                   View all →
                 </Link>

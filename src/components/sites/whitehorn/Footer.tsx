@@ -1,28 +1,17 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import { ArrowUp, Clock, ExternalLink, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { BROWSE_CATEGORIES, STORE_INFO } from "./data";
 import { WhitehornEmblem } from "./Header";
-import { cn } from "@/lib/utils";
 
-export interface FooterProps {
-  className?: string;
-}
-
-export function Footer({ className }: FooterProps) {
+export function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer
-      className={cn(
-        "bg-juniper-950 text-white border-t border-white/10 pb-20 lg:pb-0",
-        className
-      )}
-    >
+    <footer className="bg-juniper-950 text-white border-t border-white/10 pb-20 lg:pb-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         {/* AGLC Compliance Banner */}
         <div className="mb-10 rounded-md border border-white/15 bg-juniper-900/70 px-4 py-3.5 flex items-start sm:items-center gap-3 text-sm text-juniper-100">
@@ -86,10 +75,11 @@ export function Footer({ className }: FooterProps) {
           <div>
             <h2 className="disp text-sm font-semibold text-white mb-4">Aisles</h2>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-juniper-200">
-              {BROWSE_CATEGORIES.slice(0, 8).map((cat) => (
+              {BROWSE_CATEGORIES.map((cat) => (
                 <li key={cat.slug}>
                   <Link
                     href={`/shop?category=${cat.slug}`}
+                    prefetch={false}
                     className="hover:text-white transition-colors"
                   >
                     {cat.name}
