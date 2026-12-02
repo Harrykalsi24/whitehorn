@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Header } from "@/components/sites/whitehorn/Header";
 import { Footer } from "@/components/sites/whitehorn/Footer";

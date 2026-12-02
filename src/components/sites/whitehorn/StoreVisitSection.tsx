@@ -1,4 +1,3 @@
-import React from "react";
 import { Clock, ExternalLink, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { STORE_INFO } from "./data";
 

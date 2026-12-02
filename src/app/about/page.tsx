@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Clock, ExternalLink, MapPin, Phone, ShieldCheck } from "lucide-react";

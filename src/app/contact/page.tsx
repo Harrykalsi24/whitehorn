@@ -1,4 +1,3 @@
-import React from "react";
 import type { Metadata } from "next";
 import { Clock, ExternalLink, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { Header } from "@/components/sites/whitehorn/Header";

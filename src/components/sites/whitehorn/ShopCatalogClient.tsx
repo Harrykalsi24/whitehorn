@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { MapPin, Phone, Search, SlidersHorizontal, X } from "lucide-react";
 import { FEATURED_PRODUCTS, FILTER_CATEGORIES, STORE_INFO } from "./data";

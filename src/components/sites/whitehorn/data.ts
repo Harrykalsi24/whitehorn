@@ -11,7 +11,6 @@ export interface ProductItem {
   inStock?: boolean;
   tastingNotes?: string;
   image: string;
-  cardBg: string;
 }
 
 export interface CategoryItem {
@@ -84,7 +83,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     tastingNotes:
       "Classic Swedish winter wheat vodka produced using continuous single-source distillation. Rich, full-bodied and complex, yet smooth and mellow with a distinct character of grain, followed by a hint of dried fruit.",
     image: "/sites/whitehorn/absolut-vodka.jpg",
-    cardBg: "#E3E5E4",
   },
   {
     slug: "bereche-fils-champagne-brut-reserve",
@@ -100,7 +98,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     tastingNotes:
       "Artisanal grower Champagne blending Pinot Noir, Chardonnay, and Meunier. Crisp orchard pear, toasted brioche, chalky minerality, and a vibrant, persistent finish.",
     image: "/sites/whitehorn/bereche-champagne.jpg",
-    cardBg: "#F3ECDD",
   },
   {
     slug: "besserat-de-bellefon-bleu-brut-champagne",
@@ -116,7 +113,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     tastingNotes:
       "Creamy, fine-beaded mousse with delicate aromas of white blossom, Mirabelle plum, honeyed brioche, and fresh citrus zest.",
     image: "/sites/whitehorn/besserat-champagne.jpg",
-    cardBg: "#F3ECDD",
   },
   {
     slug: "billecart-salmon-brut-reserve-champagne",
@@ -132,7 +128,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     tastingNotes:
       "Refined, balanced cuvée offering bright notes of ripe pear, floral honeysuckle, toasted almond, and lively acidity.",
     image: "/sites/whitehorn/billecart-champagne.jpg",
-    cardBg: "#F3ECDD",
   },
   {
     slug: "canada-dry-club-soda-2l",
@@ -148,7 +143,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     tastingNotes:
       "Crisp, effervescent sparkling club soda with balanced mineral salts—ideal for highballs, spritzes, and late-night mixers.",
     image: "/sites/whitehorn/canada-dry-club-soda.jpg",
-    cardBg: "#EBDADD",
   },
   {
     slug: "coca-cola-zero-sugar-2l",
@@ -164,7 +158,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     tastingNotes:
       "Classic cola refreshment with zero sugar, chilled and ready for rum, bourbon, or whiskey highballs.",
     image: "/sites/whitehorn/coca-cola-zero.jpg",
-    cardBg: "#EBDADD",
   },
   {
     slug: "corona-extra",
@@ -180,7 +173,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     tastingNotes:
       "Light, crisp, golden Mexican pale lager brewed with barley malt, corn, and hops. Best served ice-cold with a fresh wedge of lime.",
     image: "/sites/whitehorn/corona-extra.png",
-    cardBg: "#F0E6D0",
   },
   {
     slug: "grey-goose-vodka",
@@ -196,7 +188,6 @@ export const FEATURED_PRODUCTS: ProductItem[] = [
     tastingNotes:
       "Distilled from soft winter wheat from Picardy and blended with Gensac spring water. Silky texture with subtle almond sweetness and a clean, bright finish.",
     image: "/sites/whitehorn/grey-goose-vodka.jpg",
-    cardBg: "#E3E5E4",
   },
 ];
 

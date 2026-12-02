@@ -1,15 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Clock, MapPin, Menu, Phone, X } from "lucide-react";
 import { STORE_INFO } from "./data";
 import { cn } from "@/lib/utils";
-
-export interface HeaderProps {
-  className?: string;
-}
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -49,7 +45,7 @@ export function WhitehornEmblem({ className }: { className?: string }) {
   );
 }
 
-export function Header({ className }: HeaderProps) {
+export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -62,12 +58,7 @@ export function Header({ className }: HeaderProps) {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b border-hairline bg-stone-ground/95 backdrop-blur-md",
-        className
-      )}
-    >
+    <header className="sticky top-0 z-50 border-b border-hairline bg-stone-ground/95 backdrop-blur-md">
       {/* Top Store Strip */}
       <div className="bg-juniper-950 text-white border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-xs">

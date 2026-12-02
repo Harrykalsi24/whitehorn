@@ -2,8 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 /*
   Whitehorn's Liquor Store — Mineral Stone, Cellar Juniper & Rye Amber
   Editorial Calgary NE bottle-shop palette (WCAG AA contrast verified)
@@ -20,7 +18,6 @@
   --wh-amber-700: oklch(0.49 0.145 50);       /* #9A4808 high-contrast on light */
   --wh-amber-600: oklch(0.56 0.155 52);       /* #B5580A */
   --wh-amber-400: oklch(0.75 0.145 62);       /* #E09132 high-contrast on dark */
-  --wh-amber-100: oklch(0.95 0.03 65);        /* #FBF0E2 */
 
   /* Deep Cellar Juniper (structural dark bands) */
   --wh-juniper-950: oklch(0.18 0.028 175);    /* #0B1F1B */
@@ -29,49 +26,12 @@
   --wh-juniper-200: oklch(0.86 0.025 170);    /* #C8DDD7 */
   --wh-juniper-100: oklch(0.94 0.014 172);    /* #E7F0ED */
 
-  /* Semantic tokens */
-  --background: var(--wh-stone-ground);
-  --foreground: var(--wh-ink);
-  --card: var(--wh-pure);
-  --card-foreground: var(--wh-ink);
-  --popover: var(--wh-pure);
-  --popover-foreground: var(--wh-ink);
-  --primary: var(--wh-juniper-900);
-  --primary-foreground: var(--wh-pure);
-  --secondary: var(--wh-stone-surface);
-  --secondary-foreground: var(--wh-ink);
-  --muted: var(--wh-stone-surface);
-  --muted-foreground: var(--wh-ink-muted);
-  --accent: var(--wh-amber-700);
-  --accent-foreground: var(--wh-pure);
-  --destructive: oklch(0.55 0.21 25);
-  --destructive-foreground: oklch(1 0 0);
-  --border: var(--wh-hairline);
-  --input: var(--wh-hairline);
-  --ring: var(--wh-amber-700);
-  --radius: 0.375rem;
 }
 
 @theme inline {
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
 
   --color-stone-ground: var(--wh-stone-ground);
   --color-stone-surface: var(--wh-stone-surface);
@@ -82,7 +42,6 @@
   --color-amber-700: var(--wh-amber-700);
   --color-amber-600: var(--wh-amber-600);
   --color-amber-400: var(--wh-amber-400);
-  --color-amber-100: var(--wh-amber-100);
 
   --color-juniper-950: var(--wh-juniper-950);
   --color-juniper-900: var(--wh-juniper-900);
