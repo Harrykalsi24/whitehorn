@@ -44,18 +44,11 @@ The official storefront for **Whitehorn's Liquor Store** (4525 52 Street NE, Uni
 src/
   app/              # Next.js routes
   components/       # React components
-    ui/             # shadcn/ui primitives
     sites/<site>/   # Source-specific components, including extracted SVGs
   lib/
     utils.ts        # cn() utility (shadcn)
-  types/            # TypeScript interfaces
-  hooks/            # Custom React hooks
 public/
   sites/<site>/     # Source-specific images, fonts, video, and other assets
-docs/
-  research/<site>/  # Page brief, asset map, and inspection evidence
-  design-references/ # Screenshots and visual references
-scripts/            # Asset download scripts
 .agents/
   skills/
     clone-website/  # Canonical cross-agent cloning workflow
